@@ -1,0 +1,68 @@
+/* OSphere 1.8.14 — final theme polish.
+ * Deliberately inexpensive for LG CX-era webOS: no backdrop-filter,
+ * CSS masks, perpetual animation, remote-dependent hover, or web fonts.
+ * Retains Home Studio layouts, preferences, and the Jellyfin app handoff.
+ */
+/* --polish-* are aliases of the --os-* tokens in the design tokens at the top of style.css. */
+body.ui2 #scene{ -webkit-font-smoothing:antialiased; }
+body.ui2 .brand{font-weight:800!important;letter-spacing:3px;text-shadow:0 4px 22px rgba(0,0,0,.55)}
+body.ui2 .brand .light{font-weight:500;opacity:.82}
+body.ui2 #time{font-variant-numeric:tabular-nums;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+body.ui2 #appearance-open{min-height:51px;line-height:1.2;border-radius:16px;box-shadow:inset 0 1px rgba(255,255,255,.23),0 8px 30px rgba(0,0,0,.3)}
+body.ui2 #appearance-open:focus{outline:3px solid var(--polish-focus)!important;outline-offset:4px!important;box-shadow:0 0 27px var(--polish-glow),0 14px 34px rgba(0,0,0,.45)!important}
+body.ui2 .grid .tile,body.ui2 .grid .tile .art{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.ui2 .grid .tile .tile-icon{object-fit:contain!important;max-width:100%!important;max-height:100%!important}
+body.ui2 .grid .tile .tile-label{font-weight:750!important;line-height:1.22!important;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+body.ui2 .grid .tile:focus{outline:3px solid var(--polish-focus)!important;outline-offset:2px!important;z-index:30!important}
+body.ui2 .grid .tile:active{transition-duration:80ms!important}
+body.ui2 .row-title{font-weight:800!important;text-shadow:0 3px 15px rgba(0,0,0,.55)}
+body.ui2 #home-content>.jellyfin-feature button#jf-open{cursor:pointer;letter-spacing:.15px}
+body.ui2 #home-content>.jellyfin-feature button#jf-open:focus{outline:3px solid var(--polish-focus)!important;outline-offset:4px!important}
+body.ui2 #home-content>.jellyfin-feature h2{overflow-wrap:break-word}
+body.ui2 #status.status-visible{font-weight:700;color:#e3ffff!important}
+body.ui2 #status.status-error{color:#ffd4ba!important}
+body.ui2 footer{letter-spacing:.1px;text-shadow:0 2px 10px #000}
+/* Cinematic: quieter tiles and clearer hierarchy over large artwork. */
+body.ui2.theme-cinematic.visual-cinema .grid .tile:not(:focus){border-color:rgba(213,240,249,.3)!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile .tile-label{color:#fbfdff!important}
+body.ui2.theme-cinematic.visual-cinema .jf-meta{letter-spacing:.15px}
+/* OLED: true near-black, restrained white focus, original brand icons intact. */
+body.ui2.theme-minimal.visual-oled #scene{background:#010204!important}
+body.ui2.theme-minimal.visual-oled .grid .tile:not(:focus){border-color:rgba(220,229,240,.17)!important}
+body.ui2.theme-minimal.visual-oled .grid .tile .tile-icon{filter:none!important;opacity:1!important}
+body.ui2.theme-minimal.visual-oled .grid .tile:focus{border-color:#fff!important}
+/* Ambient: translucent hardware-like surfaces with wallpaper still visible. */
+body.ui2.theme-glass.visual-ambient .grid .tile:not(:focus){border-color:rgba(235,253,255,.34)!important;box-shadow:inset 0 1px rgba(255,255,255,.2),0 12px 28px rgba(0,0,0,.24)!important}
+body.ui2.theme-glass.visual-ambient #home-content>.jellyfin-feature{box-shadow:inset 0 1px rgba(255,255,255,.32),0 24px 52px rgba(0,0,0,.39)!important}
+/* Entertainment: editorial movie-poster atmosphere and warm highlight. */
+body.ui2.theme-entertainment .jf-kicker{color:#ffd5ad!important}
+body.ui2.theme-entertainment .grid .tile:focus{border-color:#ffe8c1!important}
+body.ui2.theme-entertainment #appearance-open:focus{background:#4a302c!important}
+/* Neon: saturated accents only for focus, not every block of text. */
+body.ui2.theme-neon .grid .tile:focus{border-color:#d5a1ff!important;box-shadow:0 0 0 3px #dbb4ff,0 0 30px rgba(166,68,246,.38),0 18px 40px rgba(0,0,0,.65)!important}
+body.ui2.theme-neon #appearance-open:focus{background:#3e225c!important}
+/* Retro: deliberate arcade panels with clear focus without flashing. */
+body.ui2.theme-retro .grid .tile:focus{border-color:#ffe0a0!important;box-shadow:0 0 0 3px #ffcf71,7px 12px 0 #0b0916!important}
+body.ui2.theme-retro #appearance-open{border-radius:8px!important}
+/* Family: generous legibility and cheerful, still restrained accent. */
+body.ui2.theme-family .grid .tile .tile-label{font-size:23px!important;font-weight:800!important}
+body.ui2.theme-family .grid .tile:focus{border-color:#e9fff8!important;box-shadow:0 0 0 3px #c6fff2,0 18px 38px rgba(0,0,0,.47)!important}
+/* Appearance gallery — previews should resemble a mini TV composition. */
+.appearance-overlay{background:rgba(1,4,10,.97)!important}
+.appearance-panel{border-color:rgba(188,228,240,.31)!important;background:linear-gradient(143deg,#213244 0%,#101b2a 43%,#070d16 100%)!important}
+.appearance-panel h2{letter-spacing:-1.6px;font-weight:800}
+.appearance-choice{border-color:rgba(223,238,250,.27)!important;background:linear-gradient(165deg,#26384b,#101b2b 74%)!important}
+.appearance-choice:focus{border-color:#e5ffff!important;box-shadow:0 0 0 3px #b4f8f7,0 18px 36px rgba(0,0,0,.65)!important}
+.appearance-choice.is-selected{border-color:#67e5da!important}
+.appearance-swatch{height:71px;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.24)}
+.appearance-swatch:after{content:"";position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.appearance-swatch-highlight{z-index:1;left:8%;top:18%;width:46%;height:11px;border-radius:3px;box-shadow:0 16px rgba(245,249,255,.28),0 30px rgba(245,249,255,.14)}
+.appearance-swatch-tiles{z-index:2;left:8%;right:8%;bottom:9px;height:17px;background:repeating-linear-gradient(90deg,rgba(252,254,255,.68) 0,rgba(252,254,255,.68) 25px,transparent 25px,transparent 32px)}
+.appearance-tone-minimal .appearance-swatch-tiles{background:repeating-linear-gradient(90deg,#b4bac6 0,#b4bac6 25px,transparent 25px,transparent 32px)}
+.appearance-tone-retro .appearance-swatch-tiles{background:repeating-linear-gradient(90deg,#f4b65d 0,#f4b65d 25px,transparent 25px,transparent 32px)}
+.appearance-tone-neon .appearance-swatch-tiles{background:repeating-linear-gradient(90deg,#ce8dff 0,#ce8dff 25px,transparent 25px,transparent 32px)}
+.appearance-choice-copy strong{font-weight:800;letter-spacing:-.2px}
+.appearance-selected{font-size:12px!important;font-weight:800!important}
+.appearance-close:focus,.appearance-reset:focus{outline:3px solid #b5ffff!important;outline-offset:3px!important}
+@media(max-height:800px){.appearance-swatch{height:42px}.appearance-swatch-highlight{height:7px;box-shadow:0 11px rgba(245,249,255,.28),0 22px rgba(245,249,255,.14)}.appearance-swatch-tiles{height:10px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){body.ui2 .tile,body.ui2 .tile .art,body.ui2 .tile .tile-icon,body.ui2 #appearance-open,.appearance-choice,body.ui2 #home-content>.jellyfin-feature button#jf-open{transition:none!important}body.ui2 .grid .tile:focus,body.ui2 #appearance-open:focus,.appearance-choice:focus{transform:none!important}}

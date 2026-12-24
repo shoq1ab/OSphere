@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 68">
+ <text x="50" y="25" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-1">prime</text>
+ <text x="50" y="47" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="-1">video</text>
+ <path d="M23 53c15 14 38 13 54-1m-11-1 12-1-2 10" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

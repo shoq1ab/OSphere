@@ -1,0 +1,67 @@
+/* Set up & install wizard. Scoped to #setup-wizard and .wizard-banner so it
+   never changes the rest of Local Control; colours follow the dashboard theme. */
+#setup-wizard .wizard-intro p { margin: 0; }
+#setup-wizard .wizard-layout { display: grid; grid-template-columns: minmax(210px, 260px) 1fr; gap: 19px; align-items: start; }
+#setup-wizard .wizard-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 16px; }
+#setup-wizard .wizard-nav-item { width: 100%; display: grid; grid-template-columns: 32px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: inherit; }
+#setup-wizard .wizard-nav-item:hover { background: var(--local-inset, #101d2c); }
+#setup-wizard .wizard-nav-item.current { background: var(--local-panel, #141f2f); border-color: var(--local-border, #2c3a4e); }
+#setup-wizard .wizard-nav-item:focus-visible { outline: 3px solid var(--local-accent, #65d9cd); outline-offset: 2px; }
+#setup-wizard .wizard-num { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: #26364a; color: #c9d8e6; }
+#setup-wizard .wizard-num.ok { background: #1d4838; color: #a1f2c2; }
+#setup-wizard .wizard-num.fail { background: #51362a; color: #ffd3aa; }
+#setup-wizard .wizard-num.busy { background: #24364b; color: #d9ecff; }
+#setup-wizard .wizard-nav-title { font-weight: 600; font-size: 14px; }
+#setup-wizard .wizard-nav-state { font-size: 12px; color: var(--local-muted, #8da0b7); }
+#setup-wizard .wizard-nav-state.ok { color: #80e2b9; }
+#setup-wizard .wizard-nav-state.fail { color: #ffc79a; }
+#setup-wizard .wizard-panel h2 { margin-bottom: 2px; }
+#setup-wizard .wizard-panel h2:focus { outline: none; }
+#setup-wizard .wizard-body > * + * { margin-top: 14px; }
+#setup-wizard .wizard-checks, #setup-wizard .wizard-found { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+#setup-wizard .wizard-check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--local-inset, #101d2c); }
+#setup-wizard .wizard-check small { display: block; color: var(--local-muted, #8da0b7); font-size: 13px; line-height: 1.5; }
+#setup-wizard .wizard-check small.wizard-fix { color: #ffd3aa; }
+#setup-wizard .wizard-check-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: #1d4838; color: #a1f2c2; }
+#setup-wizard .wizard-check.fail .wizard-check-mark { background: #51362a; color: #ffd3aa; }
+#setup-wizard .wizard-check.warn .wizard-check-mark { background: #4a4125; color: #f5e1a1; }
+#setup-wizard .wizard-check.skip .wizard-check-mark { background: #26364a; color: #adc1d3; }
+#setup-wizard .wizard-found li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px; border-radius: 10px; background: var(--local-inset, #101d2c); }
+#setup-wizard .wizard-found small { display: block; color: var(--local-muted, #8da0b7); }
+#setup-wizard .wizard-steps { padding-left: 22px; }
+#setup-wizard .wizard-steps li { margin-bottom: 8px; line-height: 1.5; }
+#setup-wizard .wizard-steps small { display: block; color: var(--local-muted, #9badbf); font-size: 13px; }
+#setup-wizard .wizard-help { border-left: 3px solid #eda978; background: #31251e; color: #f4dcc4; padding: 13px 15px; border-radius: 6px; }
+#setup-wizard .wizard-help p { color: inherit; margin: 6px 0; }
+#setup-wizard .wizard-help ol { color: inherit; margin: 4px 0 0; line-height: 1.6; }
+#setup-wizard .wizard-help-label { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #f3c7a7; }
+#setup-wizard .wizard-help pre { color: #f0cfb2; background: #241a15; margin: 8px 0 0; }
+#setup-wizard .wizard-command { display: flex; gap: 10px; align-items: center; background: #0b1624; border-radius: 10px; padding: 8px 8px 8px 14px; }
+#setup-wizard .wizard-command code { flex: 1; color: #a9ded8; overflow-wrap: anywhere; }
+#setup-wizard .wizard-manual { border: 1px solid var(--local-border, #2c3a4e); border-radius: 12px; padding: 12px 14px; }
+#setup-wizard .wizard-manual summary { cursor: pointer; font-weight: 600; }
+#setup-wizard .wizard-manual label { display: block; margin-top: 12px; }
+#setup-wizard .wizard-manual .button { margin-top: 6px; }
+#setup-wizard label { display: block; }
+#setup-wizard input[type=number] { background: #0c1725; border: 1px solid #41536b; color: #e8eff8; border-radius: 10px; padding: 12px; width: 100%; max-width: 220px; margin-top: 8px; display: block; }
+#setup-wizard .wizard-passphrase { display: block; margin-top: 8px; max-width: 220px; font-size: 22px; letter-spacing: 6px; text-align: center; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+#setup-wizard .wizard-confirm { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+#setup-wizard .wizard-session { border-radius: 12px; padding: 14px 16px; background: var(--local-inset, #101d2c); border: 1px solid var(--local-border, #2c3a4e); }
+#setup-wizard .wizard-session.ok { border-color: #2f6b55; }
+#setup-wizard .wizard-session.soon { border-color: #8c7433; }
+#setup-wizard .wizard-session.urgent, #setup-wizard .wizard-session.expired { border-color: #b26b46; }
+#setup-wizard .wizard-session p { margin: 6px 0; }
+#setup-wizard .wizard-session .actions { margin-top: 10px; }
+.wizard-banner { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; background: #4a4125; color: #f8e9bd; }
+.wizard-banner.urgent, .wizard-banner.expired { background: #51362a; color: #ffe0c7; }
+.wizard-banner span { flex: 1; min-width: 200px; }
+.wizard-banner .button { padding: 8px 12px; }
+@media (max-width: 900px) {
+  #setup-wizard .wizard-layout { grid-template-columns: 1fr; }
+  #setup-wizard .wizard-nav { position: static; flex-direction: row; overflow-x: auto; }
+  #setup-wizard .wizard-nav-item { min-width: 150px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #setup-wizard .wizard-num.busy { animation: wizard-pulse 1.2s ease-in-out infinite; }
+  @keyframes wizard-pulse { 50% { opacity: .55; } }
+}

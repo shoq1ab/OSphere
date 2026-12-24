@@ -1,0 +1,1 @@
+window.OSPHERE_APP_INVENTORY=null;

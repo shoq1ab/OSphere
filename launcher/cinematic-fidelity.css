@@ -1,0 +1,201 @@
+/* OSphere Cinematic Fidelity 1.8.11.
+ * A final, deliberately isolated presentation layer for the Cinematic theme.
+ * Keep on-TV Appearance, other themes, Jellyfin and navigation unchanged.
+ * CX-compatible: no backdrop-filter, container queries, CSS masks, or animated
+ * background; only short transform/opacity transitions on user focus.
+ */
+body.ui2.theme-cinematic.visual-cinema #scene{
+  background-color:#020810!important;
+}
+/* A gentle vertical vignette joins the media and applications into one scene.
+ * Full-bleed Jellyfin artwork remains the primary visual layer. */
+body.ui2.theme-cinematic.visual-cinema #scene:after{
+  background:linear-gradient(180deg,rgba(1,5,13,.24) 0%,transparent 20%,transparent 45%,rgba(1,5,13,.22) 57%,rgba(1,5,13,.79) 86%,#02060e 100%)!important;
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature:before{
+  background:linear-gradient(90deg,rgba(1,6,15,.98) 0%,rgba(1,6,15,.91) 21%,rgba(2,7,16,.61) 40%,rgba(2,7,16,.18) 66%,rgba(2,7,16,.03) 100%)!important;
+}
+/* Classic dark-stage presentation when a movie is unavailable. */
+body.ui2.theme-cinematic.visual-cinema:not(.has-media) #scene{
+  background-image:linear-gradient(90deg,rgba(1,5,12,.96) 0%,rgba(1,5,12,.74) 33%,rgba(1,5,12,.14) 75%),url('cinematic-fallback.jpg')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+/* The header is visually quiet but readable from a normal seating distance. */
+body.ui2.theme-cinematic.visual-cinema header{
+  height:108px!important;padding:0 5.15vw!important;
+  background:none!important;
+}
+body.ui2.theme-cinematic.visual-cinema header .brand{
+  font-size:28px!important;letter-spacing:4px!important;font-weight:800!important;
+  text-shadow:0 5px 22px rgba(0,0,0,.7);
+}
+body.ui2.theme-cinematic.visual-cinema header .orbit{
+  color:#66e7e1!important;text-shadow:0 0 18px rgba(54,226,218,.43);
+}
+body.ui2.theme-cinematic.visual-cinema header #time{font-size:27px!important;color:#f8fbff!important}
+body.ui2.theme-cinematic.visual-cinema #appearance-open{
+  background:linear-gradient(160deg,rgba(33,49,67,.7),rgba(7,14,25,.76));
+  border:1px solid rgba(219,246,249,.28);border-radius:17px;
+  box-shadow:inset 0 1px rgba(255,255,255,.19),0 12px 27px rgba(0,0,0,.28);
+}
+body.ui2.theme-cinematic.visual-cinema #appearance-open:focus{
+  border-color:#d6ffff;box-shadow:0 0 0 3px #95f7f3,0 14px 32px rgba(0,0,0,.6);
+}
+/* Premium editorial hero, drawn over the real media image. */
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature .jf-scrim{
+  left:5.15vw!important;top:14vh!important;
+  width:62vw!important;max-width:1020px!important;
+}
+body.ui2.theme-cinematic.visual-cinema .jf-kicker{
+  font-size:20px!important;line-height:1.35!important;letter-spacing:2.4px!important;
+  color:#8aeee9!important;margin-bottom:15px!important;
+  text-shadow:0 3px 12px rgba(0,0,0,.83);
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature h2{
+  font-size:69px!important;line-height:1.035!important;letter-spacing:-2.5px!important;
+  max-width:1000px!important;max-height:2.18em!important;
+  margin-bottom:15px!important;
+  text-shadow:0 5px 24px rgba(0,0,0,.85);
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature.cinema-title-long h2{
+  font-size:58px!important;letter-spacing:-1.8px!important;
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature.cinema-title-very-long h2{
+  font-size:49px!important;letter-spacing:-1.1px!important;
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature .jf-meta{
+  color:#f2f6fb!important;font-size:23px!important;font-weight:700!important;margin-bottom:8px!important;
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature p{
+  color:#e9f0f7!important;font-size:24px!important;line-height:1.38!important;
+  max-width:790px!important;max-height:3em!important;margin:0 0 23px!important;
+  text-shadow:0 3px 20px rgba(0,0,0,.8);
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature button#jf-open{
+  min-width:240px!important;min-height:66px!important;
+  padding:13px 31px!important;border-radius:19px!important;
+  background:linear-gradient(175deg,#fff 0%,#f1faff 47%,#c7e9f7 100%)!important;
+  color:#071827!important;border:2px solid rgba(238,253,255,.96)!important;
+  font-size:23px!important;font-weight:800!important;
+  box-shadow:inset 0 2px rgba(255,255,255,.85),0 7px 0 rgba(14,80,98,.42),0 12px 30px rgba(0,0,0,.47),0 0 23px rgba(76,205,222,.2)!important;
+  transition:transform var(--os-motion-base) var(--os-ease),box-shadow var(--os-motion-base) ease!important;
+}
+body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature button#jf-open:focus{
+  transform:translateY(-4px) scale(1.055)!important;
+  box-shadow:0 0 0 4px #9dfffc,0 13px 0 rgba(9,74,91,.28),0 22px 40px rgba(0,0,0,.66),0 0 28px rgba(96,239,239,.46)!important;
+}
+/* Larger shelf with real 3D layering and brand-specific tonal lighting. */
+body.ui2.theme-cinematic.visual-cinema #home-content>main{
+  bottom:7.5vh!important;left:4.8vw!important;right:4.8vw!important;
+}
+body.ui2.theme-cinematic.visual-cinema main .row-title{
+  color:#f9fbff!important;font-size:20px!important;
+  font-weight:800!important;letter-spacing:3.4px!important;
+  margin:0 0 3px 5px!important;text-shadow:0 4px 20px rgba(0,0,0,.85);
+}
+body.ui2.theme-cinematic.visual-cinema .grid,
+body.ui2.theme-cinematic.visual-cinema.mode-ambientDock .grid{
+  padding:35px 16px 37px 16px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-padding-left:16px;scroll-padding-right:16px;
+  border:0!important;background:none!important;box-shadow:none!important;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile,
+body.ui2.theme-cinematic.visual-cinema.mode-ambientDock .grid .tile{
+  position:relative!important;overflow:visible!important;
+  flex:0 0 260px!important;width:260px!important;min-width:260px!important;max-width:260px!important;
+  height:215px!important;min-height:215px!important;
+  margin-right:17px!important;padding:18px 11px 13px!important;
+  border-radius:26px!important;
+  border:1px solid rgba(201,236,250,.4)!important;
+  border-bottom:2px solid rgba(114,205,225,.55)!important;
+  background:linear-gradient(151deg,rgba(68,88,108,.76),rgba(23,33,51,.87) 45%,rgba(5,16,30,.96) 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.26),inset 0 -4px rgba(6,17,33,.24),0 13px 28px rgba(0,0,0,.62)!important;
+  text-align:center!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  transition:transform var(--os-motion-base) var(--os-ease),box-shadow var(--os-motion-base) ease,border-color var(--os-motion-base) ease!important;
+  -webkit-transform:translateZ(0);transform:translateZ(0);
+}
+/* Sheen and floor glow exist only in the card; they do not create a new scrollable layer. */
+body.ui2.theme-cinematic.visual-cinema .grid .tile:before{
+  content:"";position:absolute;pointer-events:none;top:1px;left:1px;right:1px;
+  height:42%;border-radius:25px 25px 65px 65px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 35%,transparent 100%);
+  z-index:1;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile:after{
+  content:"";position:absolute;pointer-events:none;left:10%;right:10%;height:14px;bottom:-16px;
+  border-radius:50%;opacity:.31;
+  background:radial-gradient(ellipse at center,rgba(87,200,220,.56),transparent 73%);
+  transition:opacity var(--os-motion-base) ease,transform var(--os-motion-base) ease;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile .art{
+  position:relative!important;z-index:2;
+  width:130px!important;height:130px!important;min-width:130px!important;min-height:130px!important;
+  margin:0 auto 10px!important;border-radius:28px!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.035) 39%,rgba(0,0,0,.08))!important;
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.25),inset 0 -10px 18px rgba(0,0,0,.2),0 10px 20px rgba(0,0,0,.4)!important;
+  transition:transform var(--os-motion-base) var(--os-ease),box-shadow var(--os-motion-base) ease!important;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile .tile-icon{
+  width:94%!important;height:94%!important;object-fit:contain!important;
+  transition:transform var(--os-motion-base) var(--os-ease)!important;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile .tile-label{
+  position:relative!important;z-index:2;
+  font-size:22px!important;letter-spacing:-.35px!important;line-height:1.16!important;
+  color:#fff!important;text-shadow:0 3px 11px rgba(0,0,0,.84);
+}
+/* Brand-specific color direction without hiding recognizable SVG artwork. */
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-jellyfin{background:linear-gradient(153deg,rgba(93,75,140,.78),rgba(29,34,65,.92) 48%,#081325 100%)!important;border-bottom-color:#a99cf7!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-youtube{background:linear-gradient(153deg,rgba(124,66,85,.72),rgba(49,29,52,.94) 48%,#150c1e 100%)!important;border-bottom-color:#f0779a!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-netflix{background:linear-gradient(153deg,rgba(107,49,64,.71),rgba(43,23,39,.95) 48%,#110b1c 100%)!important;border-bottom-color:#f36876!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-prime{background:linear-gradient(153deg,rgba(31,113,165,.77),rgba(12,44,83,.94) 48%,#08142b 100%)!important;border-bottom-color:#5bd5ff!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-hdmi{background:linear-gradient(153deg,rgba(74,107,138,.76),rgba(31,52,76,.93) 49%,#0b1729 100%)!important;border-bottom-color:#9bc6e1!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile.tile-brand-home{background:linear-gradient(153deg,rgba(32,128,110,.77),rgba(15,69,67,.94) 48%,#071d24 100%)!important;border-bottom-color:#65e9c9!important}
+/* Universal app selection: elevated card and a fully visible cyan ring. */
+body.ui2.theme-cinematic.visual-cinema .grid .tile:focus,
+body.ui2.theme-cinematic.visual-cinema.mode-ambientDock .grid .tile:focus{
+  outline:none!important;z-index:40!important;
+  transform:translateY(-11px) scale(1.055)!important;
+  border-color:#f1ffff!important;
+  box-shadow:0 0 0 3px rgba(179,255,251,.98),0 0 29px rgba(88,238,239,.55),0 29px 53px rgba(0,0,0,.88),inset 0 3px rgba(255,255,255,.28)!important;
+}
+body.ui2.theme-cinematic.visual-cinema .grid .tile:focus:after{opacity:1;transform:scaleX(1.16)}
+body.ui2.theme-cinematic.visual-cinema .grid .tile:focus .art{transform:translateY(-3px) scale(1.045)!important}
+body.ui2.theme-cinematic.visual-cinema .grid .tile:focus .tile-icon{transform:scale(1.045)!important}
+body.ui2.theme-cinematic.visual-cinema footer{opacity:.83!important;bottom:2.5vh!important;left:5.3vw!important;font-size:15px!important}
+/* A smaller logical viewport is supported by the exact same markup. */
+@media(max-height:800px){
+ body.ui2.theme-cinematic.visual-cinema header{height:70px!important;padding:0 5vw!important}
+ body.ui2.theme-cinematic.visual-cinema header .brand{font-size:20px!important;letter-spacing:2.9px!important}
+ body.ui2.theme-cinematic.visual-cinema header #time{font-size:21px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature .jf-scrim{left:5.2vw!important;top:13.7vh!important;width:68vw!important;max-width:800px!important}
+ body.ui2.theme-cinematic.visual-cinema .jf-kicker{font-size:14px!important;letter-spacing:1.6px!important;margin-bottom:9px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature h2{font-size:47px!important;letter-spacing:-1.5px!important;margin-bottom:8px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature.cinema-title-long h2{font-size:41px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature.cinema-title-very-long h2{font-size:35px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature .jf-meta{font-size:18px!important;margin-bottom:6px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature p{font-size:17px!important;max-height:2.8em!important;margin-bottom:12px!important;max-width:690px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature button#jf-open{min-width:170px!important;min-height:49px!important;padding:8px 18px!important;border-radius:13px!important;font-size:18px!important}
+ body.ui2.theme-cinematic.visual-cinema #home-content>main{left:4.4vw!important;right:4.4vw!important;bottom:6.5vh!important}
+ body.ui2.theme-cinematic.visual-cinema main .row-title{font-size:15px!important;letter-spacing:2.3px!important;margin-bottom:3px!important}
+ body.ui2.theme-cinematic.visual-cinema .grid{padding:29px 11px 25px 11px!important}
+ body.ui2.theme-cinematic.visual-cinema .grid .tile,
+ body.ui2.theme-cinematic.visual-cinema.mode-ambientDock .grid .tile{flex:0 0 168px!important;width:168px!important;min-width:168px!important;max-width:168px!important;height:145px!important;min-height:145px!important;margin-right:10px!important;padding:11px 8px 8px!important;border-radius:19px!important}
+ body.ui2.theme-cinematic.visual-cinema .grid .tile .art{width:80px!important;height:80px!important;min-width:80px!important;min-height:80px!important;border-radius:19px!important;margin-bottom:7px!important}
+ body.ui2.theme-cinematic.visual-cinema .grid .tile .tile-label{font-size:16px!important}
+ body.ui2.theme-cinematic.visual-cinema footer{font-size:11px!important;bottom:1.5vh!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.ui2.theme-cinematic.visual-cinema .grid .tile,
+ body.ui2.theme-cinematic.visual-cinema .grid .tile .art,
+ body.ui2.theme-cinematic.visual-cinema .grid .tile .tile-icon,
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature button#jf-open{
+  transition:none!important
+ }
+ body.ui2.theme-cinematic.visual-cinema .grid .tile:focus,
+ body.ui2.theme-cinematic.visual-cinema.mode-ambientDock .grid .tile:focus,
+ body.ui2.theme-cinematic.visual-cinema #home-content>.jellyfin-feature button#jf-open:focus{transform:none!important}
+}

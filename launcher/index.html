@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSphere Home</title>
+<link href="style.css" rel="stylesheet"><link href="ui2.css" rel="stylesheet"><link href="ui3.css" rel="stylesheet"><link href="cinematic-fidelity.css" rel="stylesheet"><link href="final-polish.css" rel="stylesheet"><link href="modern-shell.css" rel="stylesheet"><link href="tv-safe.css" rel="stylesheet"><link href="osphere-tv.css" rel="stylesheet">
+<link href="profiles.css" rel="stylesheet">
+<link href="easy-read.css" rel="stylesheet">
+<link href="app-library.css" rel="stylesheet">
+<link href="reference-themes.css" rel="stylesheet">
+<link href="osphere-minimal.css" rel="stylesheet">
+</head>
+<body class="theme-cinematic wallpaper-aurora">
+<svg class="os-icon-paint" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="os-icon-edge" x2="1" y2="1"><stop class="os-icon-edge-start"/><stop offset="1" class="os-icon-edge-end"/></linearGradient>
+  <linearGradient id="os-icon-volume" x2="0" y2="1"><stop class="os-icon-volume-start"/><stop offset="1" class="os-icon-volume-end"/></linearGradient>
+ </defs>
+</svg>
+<div id="scene">
+ <nav class="os-rail" aria-label="Home navigation">
+  <div class="os-rail-brand" aria-label="OSphere"><svg class="os-orbit-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="9" stroke-width="2.5"/><ellipse cx="16" cy="16" rx="15" ry="6" stroke-width="1.6" transform="rotate(-36 16 16)"/><circle cx="26.5" cy="7.5" r="2" fill="currentColor" stroke="none"/></svg><span>OSphere</span></div>
+  <button class="os-rail-action os-rail-current" data-nav="home" data-label="Home" type="button" aria-label="Home" title="Home"><svg class="os-nav-icon" data-glyph="home" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="os-icon-volume" d="m4 13 10-9 10 9v9a2 2 0 0 1-2 2h-5v-7h-6v7H6a2 2 0 0 1-2-2z"/></svg><span class="os-rail-label">Home</span></button>
+  <button type="button" class="os-rail-action reference-only" data-nav="shows" data-label="Shows" aria-label="Shows"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="20" height="14" rx="2"/><path d="m8 4 6 4 6-4m-9 21h6"/></svg></button>
+  <button type="button" class="os-rail-action reference-only" data-nav="movies" data-label="Movies" aria-label="Movies"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h20v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13l-1-5 20-4 1 5zM8 7l3 4m4-5 3 4m-5 6 4 2-4 2z"/></svg></button>
+  <button class="os-rail-action" data-nav="search" type="button" aria-label="Search apps" title="Search apps"><svg class="os-nav-icon" data-glyph="search" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="os-icon-volume" cx="12" cy="12" r="7.5"/><path d="m17.7 17.7 6 6"/></svg><span class="os-rail-label">Explore</span></button>
+  <button class="os-rail-action" data-nav="apps" data-label="Apps" type="button" aria-label="Applications" title="Apps"><svg class="os-nav-icon" data-glyph="apps" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect class="os-icon-volume" x="4" y="4" width="8" height="8" rx="2"/><rect class="os-icon-volume" x="16" y="4" width="8" height="8" rx="2"/><rect class="os-icon-volume" x="4" y="16" width="8" height="8" rx="2"/><rect class="os-icon-volume" x="16" y="16" width="8" height="8" rx="2"/></svg><span class="os-rail-label">Apps</span></button>
+  <button class="os-rail-action" data-nav="media" data-label="Library" type="button" aria-label="Jellyfin library" title="Jellyfin"><svg class="os-nav-icon" data-glyph="library" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 11-5 11 5-11 5z" class="os-icon-volume"/><path d="m3 14 11 5 11-5M3 19l11 5 11-5"/></svg><span class="os-rail-label">Jellyfin</span></button>
+  <button class="os-rail-action" data-nav="inputs" data-label="TV Inputs" type="button" aria-label="TV inputs" title="TV Inputs"><svg class="os-nav-icon" data-glyph="inputs" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="os-icon-volume" d="M5 8h18a2 2 0 0 1 2 2v6l-6 5H9l-6-5v-6a2 2 0 0 1 2-2z"/><path d="M8 13h12"/></svg><span class="os-rail-label">Inputs</span></button>
+  <button type="button" class="os-rail-action reference-only" data-nav="profiles" data-label="Profiles" aria-label="Profiles"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="9" r="4"/><path d="M6 23v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2M6 7a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M2 22v-2a5 5 0 0 1 4-5m20 7v-2a5 5 0 0 0-4-5"/></svg></button>
+  <span class="os-rail-spacer"></span>
+  <button class="os-rail-action" data-nav="settings" data-label="Settings" type="button" aria-label="Appearance settings" title="Settings"><svg class="os-nav-icon" data-glyph="settings" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="os-icon-volume" d="M12 3h4l1 4 2 1 4-1 2 4-3 3v2l3 3-2 4-4-1-2 1-1 3h-4l-1-3-2-1-4 1-2-4 3-3v-2l-3-3 2-4 4 1 2-1z" transform="translate(0 -1)"/><circle cx="14" cy="13.5" r="3.1"/></svg><span class="os-rail-label">Settings</span></button>
+  <div class="reference-platform" aria-hidden="true">LG <span>webOS</span></div>
+ </nav>
+ <header><div class="os-tv-brand" hidden><span class="os-tv-orbit" aria-hidden="true"></span>OSphere</div><div class="brand"><span class="orbit">◉</span> OSPHERE <span class="light">HOME</span></div>
+  <div class="header-tools"><button id="profiles-kids" type="button" aria-haspopup="dialog" hidden>Profiles</button><div id="time"></div><button id="appearance-open" type="button" aria-label="OSphere Appearance"><svg class="os-nav-icon" data-glyph="settings" aria-hidden="true" focusable="false" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="os-icon-volume" d="M12 3h4l1 4 2 1 4-1 2 4-3 3v2l3 3-2 4-4-1-2 1-1 3h-4l-1-3-2-1-4 1-2-4 3-3v-2l-3-3 2-4 4 1 2-1z" transform="translate(0 -1)"/><circle cx="14" cy="13.5" r="3.1"/></svg> <span>Appearance</span></button>
+   <button id="tv-app-library-header" type="button" class="tv-header-control" aria-haspopup="dialog" hidden>All Apps</button>
+   <button id="tv-settings-open" type="button" class="tv-header-control" aria-haspopup="dialog"><i id="tv-network-indicator" data-state="unknown" aria-hidden="true"></i>TV Settings</button>
+  </div>
+ </header>
+ <div id="home-content">
+  <section class="hero"><span class="eyebrow">OSPHERE HOME</span><h1>Your TV, your way.</h1><p id="subtitle">Everything you love, in one place.</p></section>
+  <section id="jellyfin-feature" class="jellyfin-feature" style="display:none" aria-label="Featured media">
+   <div class="jf-image" aria-hidden="true"></div><div class="jf-fallback-art" aria-hidden="true"><span>◉</span></div>
+   <div class="jf-scrim"><div class="jf-kicker" id="jf-source">FEATURED ON YOUR TV</div><h2 id="jf-title">Your entertainment, reimagined.</h2>
+    <div class="jf-meta" id="jf-meta"></div><p id="jf-overview">Your favorite shows and apps. One beautiful home.</p>
+    <div class="jf-actions"><button id="jf-open" type="button">Open Jellyfin</button><button id="jf-details" type="button" aria-haspopup="dialog" hidden>Details</button></div>
+   </div>
+   <div id="os-tv-hero-pager" aria-label="Featured titles" hidden></div>
+  </section>
+  <main id="apps-dock"><div class="row-title">YOUR FAVORITES</div><div class="grid" id="grid"></div><button id="os-tv-apps" type="button" aria-label="All Apps" aria-haspopup="dialog" hidden><span aria-hidden="true"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="8" height="8" rx="1.3"/><rect x="16" y="4" width="8" height="8" rx="1.3"/><rect x="4" y="16" width="8" height="8" rx="1.3"/><rect x="16" y="16" width="8" height="8" rx="1.3"/></svg></span></button></main>
+  <div id="osphere-rails" aria-label="Personalized shelves">
+   <div class="os-rail-grid">
+    <section class="os-media-section" id="os-continue"><div class="os-section-heading"><h3>Continue Watching</h3></div><div class="os-cards" id="os-continue-cards"><div class="os-empty-media">Connect Jellyfin on this TV to show watch progress.</div></div></section>
+    <section class="os-media-section" id="os-recommended"><div class="os-section-heading"><h3>Recently Added</h3></div><div class="os-cards" id="os-recent-media-cards"><div class="os-empty-media">New titles from your library will appear here.</div></div></section>
+   </div>
+   <section class="os-media-section os-recent-apps" id="os-app-history"><div class="os-section-heading"><h3>Recently Opened</h3></div><div class="os-recent-list" id="os-recent-app-list"><span class="os-recent-hint">Apps you open will appear here.</span></div></section>
+  </div>
+ </div>
+ <footer><span id="status">Loading your shortcuts…</span><span class="os-footer-tip">▲ ▼ ◀ ▶ Navigate · OK Select · Back LG Home</span></footer>
+</div>
+<div id="profiles-setup" hidden>
+ <section class="profiles-panel" role="dialog" aria-modal="true" aria-labelledby="profiles-setup-title">
+  <div class="profiles-panel-heading"><h2 id="profiles-setup-title">Household profiles</h2><button id="profiles-setup-close" type="button">Close</button></div>
+  <p>Profiles are off in this TV build.</p>
+  <ol>
+   <li>On your computer, open <strong>Local Control → Design Home → Household profiles</strong> for this TV.</li>
+   <li>Enable profile selection, name each profile, and choose its type.</li>
+   <li>Save the design, build the TV app, and install the new build on this TV.</li>
+  </ol>
+  <p>Open OSphere Home on the TV to choose Kids or Adult.</p>
+ </section>
+</div>
+<main id="profile-picker" hidden aria-labelledby="profiles-select-title">
+ <div class="profile-picker-brand"><span aria-hidden="true"></span>OSphere</div>
+ <div class="profile-picker-content">
+  <h1 id="profiles-select-title">Who’s watching?</h1>
+  <div class="profile-cards">
+   <button type="button" id="profiles-choose-kids" class="profile-card" data-type="kids">
+    <span class="profile-card-name">Kids</span>
+    <span class="profile-card-detail">Approved apps only</span>
+   </button>
+   <button type="button" id="profiles-adult" class="profile-card" data-type="adult" aria-haspopup="dialog">
+    <span class="profile-card-name">Adult</span>
+    <span class="profile-card-detail">PIN required</span>
+   </button>
+  </div>
+  <p class="profile-picker-help"><span aria-hidden="true">← →</span> Move <span class="profile-ok">OK</span> Select</p>
+ </div>
+</main>
+<main id="kids-home" hidden aria-labelledby="kids-title">
+ <div class="kids-home-layout">
+  <div class="kids-sidebar">
+   <div class="kids-brand"><span aria-hidden="true"></span>OSphere</div>
+   <nav class="kids-nav" aria-label="Kids navigation">
+    <button type="button" id="kids-nav-home"><img src="icons/home.svg" alt="">Home</button>
+    <button type="button" class="kids-genre" id="kids-nav-shows" data-label="Shows" aria-label="Shows"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="20" height="14" rx="2"/><path d="m8 4 6 4 6-4m-9 21h6"/></svg></button>
+    <button type="button" class="kids-genre" id="kids-nav-movies" data-label="Movies" aria-label="Movies"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h20v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13l-1-5 20-4 1 5zM8 7l3 4m4-5 3 4m-5 6 4 2-4 2z"/></svg></button>
+    <button type="button" id="kids-nav-apps"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="8" height="8" rx="1.3"/><rect x="16" y="4" width="8" height="8" rx="1.3"/><rect x="4" y="16" width="8" height="8" rx="1.3"/><rect x="16" y="16" width="8" height="8" rx="1.3"/></svg>Apps</button>
+    <button type="button" id="kids-nav-recent" hidden><span class="kids-history-icon" aria-hidden="true">↻</span>Recently Opened</button>
+    <button type="button" id="kids-parent" aria-haspopup="dialog"><svg viewBox="0 0 28 28" class="os-nav-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m11.5 3-.8 3.4-2 .9-3-1.6-3 5.2 2.7 2.1v2l-2.7 2.1 3 5.2 3-1.6 2 .9.8 3.4h5l.8-3.4 2-.9 3 1.6 3-5.2-2.7-2.1v-2l2.7-2.1-3-5.2-3 1.6-2-.9-.8-3.4z"/><circle cx="14" cy="14" r="3.7"/></svg>Settings</button>
+    <button type="button" id="kids-jellyfin-setup" aria-haspopup="dialog" hidden><img src="icons/jellyfin.svg" alt="">Jellyfin setup</button>
+   </nav>
+   <div class="kids-identity"><button type="button" id="kids-switch"><span id="kids-avatar" aria-hidden="true"></span><span id="kids-profile-badge">Kids Profile</span><span class="kids-lock" aria-hidden="true"></span></button><time id="kids-clock"></time></div>
+  </div>
+  <div class="kids-content">
+   <section class="kids-hero">
+    <div class="kids-hero-copy">
+     <p class="kids-eyebrow" id="kids-hero-source">Kids profile</p>
+     <h1 id="kids-title">Playroom Pop</h1>
+     <p id="kids-greeting">Play, watch, and discover.</p>
+     <button type="button" id="kids-browse">Explore apps</button>
+    </div>
+   </section>
+   <section class="kids-shelf kids-watch" id="kids-watch" aria-labelledby="kids-watch-title">
+    <h2 id="kids-watch-title">Continue Watching</h2>
+    <div id="kids-watch-cards" class="kids-watch-cards"></div>
+    <p id="kids-watch-empty">A grown-up can connect Kids Jellyfin to show what you’re watching.</p>
+   </section>
+   <section class="kids-shelf" aria-labelledby="kids-apps-title">
+    <h2 id="kids-apps-title">Your Apps</h2>
+    <div id="kids-apps" class="kids-cards"></div>
+    <p id="kids-empty">Ask a grown-up to add apps in Local Control.</p>
+    <p id="kids-status" role="status"></p>
+   </section>
+   <section class="kids-shelf kids-recent" id="kids-recent" aria-labelledby="kids-recent-title" hidden>
+    <h2 id="kids-recent-title">Recently Opened</h2>
+    <div class="kids-cards" id="kids-recent-apps"></div>
+   </section>
+  </div>
+ </div>
+</main>
+<div id="profiles-approval" hidden>
+ <section class="profiles-panel" role="dialog" aria-modal="true" aria-labelledby="profiles-title" aria-describedby="profiles-pin-help">
+  <div class="profiles-panel-heading"><h2 id="profiles-title"><span class="profile-lock" aria-hidden="true"></span><span id="profiles-pin-title">Adult PIN</span></h2><button id="profiles-cancel" type="button">Cancel</button></div>
+  <div id="profiles-pin-entry">
+   <p id="profiles-pin-help"></p>
+   <div id="profiles-pin-display" role="img" aria-label="0 digits entered"></div>
+   <p id="profiles-feedback" role="status"></p>
+   <div id="profiles-keypad" aria-label="PIN keypad">
+    <button type="button" data-key="1">1</button>
+    <button type="button" data-key="2">2</button>
+    <button type="button" data-key="3">3</button>
+    <button type="button" data-key="4">4</button>
+    <button type="button" data-key="5">5</button>
+    <button type="button" data-key="6">6</button>
+    <button type="button" data-key="7">7</button>
+    <button type="button" data-key="8">8</button>
+    <button type="button" data-key="9">9</button>
+    <button type="button" data-key="delete">Delete</button>
+    <button type="button" data-key="0">0</button>
+    <button type="button" data-key="unlock" id="profiles-unlock">Unlock</button>
+   </div>
+   <button id="profiles-forgot-pin" type="button">Forgot PIN?</button>
+  </div>
+  <div id="profiles-pin-recovery" hidden>
+   <p id="profiles-recovery-help">Use Local Control on your computer to set a new PIN for this TV.</p>
+   <ol>
+    <li>Select this TV, then open <strong>Design Home → Household profiles</strong>.</li>
+    <li>Enter and confirm a new PIN with 4–12 digits. Choose <strong>Reset PIN and build</strong>.</li>
+    <li>Install the new build on this TV, then use the new PIN.</li>
+   </ol>
+   <button id="profiles-back-to-pin" type="button">Back to PIN</button>
+  </div>
+ </section>
+</div>
+<div id="os-tv-apps-overlay" class="tv-controls-overlay" hidden>
+ <section class="tv-controls-panel" role="dialog" aria-modal="true" aria-labelledby="os-tv-apps-title">
+  <h2 id="os-tv-apps-title">All Apps</h2>
+  <div id="tv-app-browse">
+   <div id="tv-app-toolbar" class="tv-controls-toolbar">
+    <button id="tv-app-search" type="button">Search</button>
+    <button id="tv-app-edit" type="button" aria-pressed="false">Edit favorites</button>
+    <button id="tv-app-order" type="button" hidden>Reorder favorites</button>
+    <button id="tv-app-more" type="button">More</button>
+    <button id="tv-app-close" type="button">Close</button>
+   </div>
+   <p id="tv-app-status" role="status"></p>
+   <div id="os-tv-app-choices" class="tv-app-grid"></div>
+  </div>
+  <div id="tv-app-more-panel" hidden>
+   <div id="tv-app-more-toolbar" class="tv-controls-toolbar">
+    <button id="tv-app-more-back" type="button">Back to All Apps</button>
+   </div>
+   <div id="tv-app-more-choices" class="tv-setting-grid">
+    <button id="tv-app-refresh" type="button">Refresh apps</button>
+    <button id="tv-app-inputs" type="button">TV Inputs</button>
+    <button id="tv-app-settings" type="button">TV Settings</button>
+   </div>
+  </div>
+  <div id="tv-search-panel" hidden>
+   <div id="tv-search-toolbar" class="tv-controls-toolbar">
+    <button id="tv-search-done" type="button">Show matches</button>
+    <button id="tv-search-delete" type="button">Delete</button>
+    <button id="tv-search-clear" type="button">Clear</button>
+   </div>
+   <p id="tv-search-query" role="status"></p>
+   <div id="tv-search-keys" class="tv-search-keys" aria-label="Search keyboard"></div>
+  </div>
+  <div id="tv-favorites-panel" hidden>
+   <div id="tv-favorites-toolbar" class="tv-controls-toolbar">
+    <button id="tv-favorite-earlier" type="button">Move earlier</button>
+    <button id="tv-favorite-later" type="button">Move later</button>
+    <button id="tv-favorite-remove" type="button">Unpin</button>
+    <button id="tv-favorite-reset" type="button">Restore published favorites</button>
+    <button id="tv-favorite-back" type="button">Back to apps</button>
+   </div>
+   <p id="tv-favorites-status" role="status">Select a favorite to change its position.</p>
+   <div id="tv-favorites-list" class="tv-app-grid tv-favorites-list"></div>
+  </div>
+ </section>
+</div>
+<div id="tv-settings-overlay" class="tv-controls-overlay" hidden>
+ <section class="tv-controls-panel tv-settings-panel" role="dialog" aria-modal="true" aria-labelledby="tv-settings-title">
+  <h2 id="tv-settings-title">TV Settings</h2>
+  <p id="tv-network-status">TV network status unavailable.</p>
+  <div id="tv-settings-toolbar" class="tv-controls-toolbar">
+   <button id="tv-settings-close" type="button">Close</button>
+  </div>
+  <div id="tv-setting-choices" class="tv-setting-grid">
+   <button type="button" data-tv-setting="all">LG All Settings</button>
+   <button type="button" data-tv-setting="picture">Picture</button>
+   <button type="button" data-tv-setting="sound">Sound</button>
+   <button type="button" data-tv-setting="network">Network</button>
+   <button id="tv-settings-inputs" type="button">TV Inputs</button>
+   <button id="tv-settings-media-sources" type="button">Plex &amp; Emby</button>
+   <button id="tv-settings-appearance" type="button">OSphere Appearance</button>
+   <button id="tv-settings-jellyfin" type="button" hidden>Jellyfin settings</button>
+  </div>
+  <p id="tv-settings-feedback" role="status">Adjust these controls in LG’s settings. Press Settings on your remote if a page is unavailable.</p>
+ </section>
+</div>
+<div id="tv-inputs-overlay" class="tv-controls-overlay" hidden>
+ <section class="tv-controls-panel tv-settings-panel" role="dialog" aria-modal="true" aria-labelledby="tv-inputs-title">
+  <h2 id="tv-inputs-title">TV Inputs</h2>
+  <div id="tv-inputs-toolbar" class="tv-controls-toolbar">
+   <button id="tv-inputs-native" type="button">Open LG Inputs</button>
+   <button id="tv-inputs-refresh" type="button" hidden>Refresh inputs</button>
+   <button id="tv-inputs-close" type="button">Back</button>
+  </div>
+  <p id="tv-inputs-status" role="status"></p>
+  <div id="tv-input-choices" class="tv-setting-grid"></div>
+ </section>
+</div>
+<div id="media-sources-overlay" class="tv-controls-overlay" hidden>
+ <section class="tv-controls-panel tv-settings-panel" role="dialog" aria-modal="true" aria-labelledby="media-sources-title">
+  <h2 id="media-sources-title">Plex &amp; Emby</h2>
+  <div class="tv-controls-toolbar"><button id="media-sources-close" type="button">Back</button></div>
+  <div id="media-sources-list">
+   <section aria-labelledby="media-plex-title">
+    <h3 id="media-plex-title">Plex</h3>
+    <p id="media-plex-summary" role="status"></p>
+    <div class="tv-controls-toolbar">
+     <button id="media-plex-connect" type="button">Connect Plex</button>
+     <button id="media-plex-refresh" type="button" hidden>Refresh Plex</button>
+     <button id="media-plex-disconnect" type="button" hidden>Disconnect Plex</button>
+    </div>
+   </section>
+   <section aria-labelledby="media-emby-title">
+    <h3 id="media-emby-title">Emby</h3>
+    <p id="media-emby-summary" role="status"></p>
+    <div class="tv-controls-toolbar">
+     <button id="media-emby-connect" type="button">Connect Emby</button>
+     <button id="media-emby-refresh" type="button" hidden>Refresh Emby</button>
+     <button id="media-emby-disconnect" type="button" hidden>Disconnect Emby</button>
+    </div>
+   </section>
+  </div>
+  <div id="media-sources-plex" hidden>
+   <h3>Link Plex</h3>
+   <strong id="media-plex-code"></strong>
+   <p id="media-plex-status" role="status"></p>
+   <div id="media-plex-servers" class="tv-setting-grid"></div>
+   <div class="tv-controls-toolbar"><button id="media-plex-back" type="button">Cancel Plex setup</button></div>
+  </div>
+  <div id="media-sources-emby" hidden>
+   <h3>Connect Emby</h3>
+   <form id="media-emby-form" autocomplete="off" novalidate>
+    <label for="media-emby-address">Server address</label>
+    <input id="media-emby-address" type="url" placeholder="http://192.168.1.20:8096" spellcheck="false">
+    <label for="media-emby-user">Username</label>
+    <input id="media-emby-user" type="text" spellcheck="false" maxlength="160">
+    <label for="media-emby-password">Password</label>
+    <input id="media-emby-password" type="password" maxlength="256">
+    <p id="media-emby-status" role="status"></p>
+    <div class="tv-controls-toolbar">
+     <button id="media-emby-signin" type="submit">Sign in to Emby</button>
+     <button id="media-emby-back" type="button">Cancel Emby setup</button>
+    </div>
+   </form>
+  </div>
+ </section>
+</div>
+<div id="jf-details-overlay" hidden>
+ <section class="jf-details-panel" role="dialog" aria-modal="true" aria-labelledby="jf-details-title" aria-describedby="jf-details-overview">
+  <h2 id="jf-details-title"></h2>
+  <p id="jf-details-year"></p>
+  <p id="jf-details-overview"></p>
+  <button id="jf-details-close" type="button">Close</button>
+ </section>
+</div>
+<script>window.onerror=function(m){var x=document.getElementById('status');if(x){x.textContent='Launcher startup problem: '+String(m);x.style.color='#ffc08b';}};
+/* Cold-start marks, in ms from navigation start, and how webOS launched the page.
+   Shown in diagnostics (F9, or 0 three times). */
+(function(){var p=window.performance,marks={},relaunches=[],relaunchCount=0,listeners=[],returnTimer=null,fromHidden=false,started=Date.now(),lastReturn=started;
+function now(){return p&&p.now?Math.round(p.now()):null;}
+function launchInfo(){var raw=window.PalmSystem&&window.PalmSystem.launchParams,o=null;
+ try{o=typeof raw==='string'?(raw?JSON.parse(raw):{}):raw;}catch(e){}
+ if(!o||typeof o!=='object')return {type:'',keys:[]};
+ return {type:typeof o.launchType==='string'?o.launchType.slice(0,24):'',keys:Object.keys(o).slice(0,6).map(function(k){return String(k).slice(0,24);})};}
+var launch=launchInfo();
+/* One Home press can bring webOSRelaunch and visibilitychange together. Merge them into one call
+   a second after the launcher is back on screen. A press while it is already in view does nothing
+   unless the last return was a minute ago. Modules keep their own rate limits as well. */
+function returned(hidden){if(hidden)fromHidden=true;if(returnTimer!==null)return;
+ returnTimer=setTimeout(function(){returnTimer=null;var due=fromHidden||Date.now()-lastReturn>=60000;fromHidden=false;
+  if(document.hidden||!due||Date.now()-started<3000)return;lastReturn=Date.now();
+  listeners.slice().forEach(function(fn){try{fn();}catch(e){}});},1000);}
+window.OSphereStartup={mark:function(name){if(marks[name]===undefined)marks[name]=now();},launch:launch,
+ onReturn:function(fn){if(typeof fn==='function')listeners.push(fn);},
+ summary:function(){var out={navigationStart:p&&p.timing?p.timing.navigationStart:null,marks:{},launch:launch,relaunches:relaunches.slice(-5),relaunchCount:relaunchCount},k;for(k in marks)out.marks[k]=marks[k];
+  try{p.getEntriesByType('paint').forEach(function(e){out.marks[e.name]=Math.round(e.startTime);});}catch(e){}return out;}};
+document.addEventListener('webOSRelaunch',function(){var info=launchInfo();relaunchCount++;
+ relaunches.push({at:Date.now(),type:info.type,inView:!document.hidden});if(relaunches.length>5)relaunches.shift();returned(document.hidden);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)returned(true);});
+document.addEventListener('DOMContentLoaded',function(){window.OSphereStartup.mark('scripts-done');});
+window.addEventListener('load',function(){window.OSphereStartup.mark('load');});})();</script>
+<script src="layout.js"></script><script src="app-inventory.js"></script><script src="media.js"></script><script src="jellyfin-config.js"></script><script src="profile-pin.js"></script><script src="tv-launch.js"></script><script src="app-icons.js"></script><script src="theme-runtime.js"></script><script src="profiles.js"></script><script src="favorites.js"></script><script src="app.js"></script><script src="app-library.js"></script><script src="appearance.js"></script><script src="modern-shell.js"></script>
+<script src="media-runtime.js"></script>
+</body></html>

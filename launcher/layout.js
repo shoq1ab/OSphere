@@ -1,0 +1,1 @@
+window.OSPHERE_LAYOUT={"title":"Your TV, your way.","accent":"#65d9cd","background":"#0b1524","columns":4,"tiles":[{"label":"Jellyfin","appId":"org.jellyfin.webos","glyph":"▶"},{"label":"LG Home","appId":"com.webos.app.home","glyph":"⌂"}]};

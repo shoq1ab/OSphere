@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup guide and common fixes
+    url: https://github.com/shoq1ab/OSphere/blob/main/docs/TROUBLESHOOTING.md
+    about: Check here first for connection, pairing and install problems.
+  - name: Report a security problem privately
+    url: https://github.com/shoq1ab/OSphere/security/policy
+    about: Please do not open a public issue for security problems.

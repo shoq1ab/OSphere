@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>OSphere __VERSION__</title><link href="/styles.css" rel="stylesheet"/><link href="/local-control.css" rel="stylesheet"/><link href="/setup-wizard.css" rel="stylesheet"/></head><body><a class="skip-link" href="#title">Skip to content</a>
+<aside class="sidebar">
+  <div class="local-brand"><span class="local-brand-mark" aria-hidden="true"><svg class="os-orbit-icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="9" stroke-width="2.5"/><ellipse cx="16" cy="16" rx="15" ry="6" stroke-width="1.6" transform="rotate(-36 16 16)"/><circle cx="26.5" cy="7.5" r="2" fill="currentColor" stroke="none"/></svg></span><div><div class="brand">OSphere</div><div class="local-brand-caption">Local Control</div></div></div>
+  <button class="local-menu-toggle button" type="button" aria-controls="local-nav" aria-expanded="false">Menu</button>
+  <nav id="local-nav" aria-label="Local Control">
+    <div class="nav-heading">Devices</div>
+    <button type="button" class="nav active" aria-current="page" data-tab="overview"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg> Overview</button>
+    <button type="button" class="nav" data-tab="manage"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-8-11h8m-3-3 3 3-3 3"/></svg> My TVs</button>
+    <button type="button" class="nav" data-tab="apps"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Installed apps</button>
+    <button type="button" class="nav" data-tab="optimization"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg> Privacy settings</button>
+    <div class="nav-heading">OSphere Home</div>
+    <button type="button" class="nav" data-tab="setup-wizard"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg> Set up &amp; install</button>
+    <button type="button" class="nav" data-tab="home-designer"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6 4 4M4 20l4-.8L20 7.3 16.7 4 4.8 16zM5 5v4M3 7h4"/></svg> Design Home</button>
+    <button type="button" class="nav" data-tab="install"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Install OSphere Home</button>
+    <button type="button" class="nav" data-tab="apphub"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4v11l-9 4-9-4zM3 7l9 4 9-4m-9 4v11m-4-17 9 4"/></svg> App Hub &amp; setup</button>
+    <button type="button" class="nav" data-tab="command"><svg class="os-nav-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 7m-3-7V6m0 6h6m3-5v5l3 2"/></svg> All TVs &amp; history</button>
+  </nav>
+  <div class="version">VERSION __VERSION__</div>
+</aside>
+<main class="container">
+  <header class="local-header">
+    <div><h1 id="title" tabindex="-1">Overview</h1><p id="subtitle">Manage your TVs and customize OSphere Home.</p></div>
+    <div class="local-controls">
+      <div class="header-tv"><label for="active-tv">Current TV</label><select id="active-tv" aria-label="Current TV"></select></div>
+      <button class="button" type="button" id="add-another-tv">Add TV</button>
+      <div class="local-appearance"><label for="local-theme">Dashboard theme</label>
+        <select id="local-theme" aria-describedby="local-theme-status">
+          <option value="match">Match saved TV theme</option>
+          <optgroup label="OSphere TV">
+            <option value="osphere-tv">Cinematic</option>
+            <option value="osphere-tv-minimal">Minimal OLED</option>
+            <option value="osphere-tv-glass">Ambient Glass</option>
+            <option value="osphere-tv-neon">Neon Pulse</option>
+            <option value="osphere-tv-family">Family Hub</option>
+          </optgroup>
+          <optgroup label="OSphere Minimal">
+            <option value="osphere-minimal-ember">Ember Drift</option>
+            <option value="osphere-minimal">Liquid Horizon</option>
+            <option value="osphere-minimal-white">Pure White</option>
+            <option value="osphere-minimal-obsidian">Obsidian</option>
+            <option value="osphere-minimal-spatial">Spatial Flow</option>
+          </optgroup>
+          <optgroup label="OSphere OS">
+            <option value="cinematic">Cinematic Glass</option>
+            <option value="minimal">Minimal OLED</option>
+            <option value="glass">Ambient Glass</option>
+            <option value="neon">Neon Pulse Gaming</option>
+            <option value="family">Family Hub</option>
+            <option value="easy-read">Easy Read</option>
+            <option value="contrast">High Contrast</option>
+            <option value="entertainment">Monochrome Luxe</option>
+            <option value="retro">Retro Future</option>
+          </optgroup>
+        </select>
+        <span id="local-theme-status" role="status" class="visually-hidden"></span>
+      </div>
+    </div>
+  </header>
+<div id="task-bar" class="task-bar" hidden aria-live="polite" role="status"><span class="task-indicator" aria-hidden="true"></span><div class="task-copy"><strong id="task-title">Working…</strong><small id="task-description">You can cancel a task that is taking too long.</small></div><button class="button task-cancel" type="button" id="task-cancel">Cancel current task</button></div>
+<section aria-label="Connect your first TV" class="setup-panel" hidden="" id="setup"><div class="setup-card"><div class="setup-top"><span class="pill">GETTING STARTED</span><span class="muted" id="setup-step-count">Step 1 of 4</span></div><h1 id="setup-heading" tabindex="-1">Let's connect your first LG TV</h1><p id="setup-description">Turn on your LG TV and connect it to the same home network as your computer.</p><div id="setup-body"></div><div aria-live="polite" class="connection-status" id="setup-feedback" role="status">No TV settings will be changed during setup.</div><div class="actions"><button class="button" hidden="" id="setup-back">Back</button><button class="button primary" id="setup-next">Find my TV</button><button class="button" id="setup-skip">I'll do this later</button></div></div></section>
+<section class="section active" id="overview">
+<div class="card start-home-card">
+ <div class="local-hero-copy">
+  <h2>Make your TV feel like home.</h2>
+  <p>Choose your favorite apps, preview a theme on your TV layout, and install your design when it’s ready.</p>
+  <div class="actions"><button class="button primary" type="button" data-go="home-designer">Design Home</button><button class="button" type="button" data-go="setup-wizard">Set up &amp; install</button></div>
+ </div>
+</div>
+<div class="columns"><div><div class="card"><h2>TV overview</h2><div class="legacy-report-select" hidden><label for="report">Latest saved scan</label><select id="report"></select></div><div class="connection-toolbar"><details><summary>Connection and scan</summary><label for="tvhost">TV IP address</label><input id="tvhost" inputmode="decimal" placeholder="192.168.4.80" spellcheck="false" type="text"/><p class="muted">Auto-filled from your latest scan. A connection check is only a network test; a scan confirms TV access.</p></details><div class="actions"><button class="button" id="checkstatus">Check connection</button><button class="button primary" id="refreshaudit">Scan TV</button></div><div aria-live="polite" class="connection-status" id="connectionstatus" role="status">Live connection not checked.</div></div><div id="identity"></div><div class="stats" id="stats"></div></div></div><div><div class="card"><h2>Quick actions</h2><p>See your installed apps or review optional privacy settings.</p><div class="actions"><button class="button primary" data-go="apps">View apps</button><button class="button" data-go="optimization">Privacy settings</button></div></div><div class="card"><h2>TV inputs</h2><div id="inputs"></div><p class="muted">A TV build includes the HDMI inputs from this scan.</p></div></div></div></section>
+<section class="section" id="command">
+<div class="card">
+<div class="inline"><div><h2>Multi-TV Command Center</h2><p class="muted">Read-only monitoring across registered TVs. Status values are snapshots, not continuous monitoring.</p></div></div>
+<div class="stats" id="command-stats"></div>
+<div class="actions"><button class="button primary" id="status-all">Check all connections</button><button class="button" id="audit-all">Audit all TVs</button><button class="button" id="refresh-command">Reload saved reports</button></div>
+<p aria-live="polite" class="connection-status" id="command-message" role="status">Use Check all connections for a current network snapshot.</p>
+<div class="notice">Batch audits run one TV at a time, may prompt for pairing, and only read data. A reachable port is not proof of successful TV pairing.</div>
+</div>
+<div class="device-grid" id="command-devices"></div>
+<div class="card"><h2>Batch audit progress</h2><div aria-live="polite" class="muted" id="batch-progress" role="status">No batch audit started in this session.</div><div class="tv-list" id="batch-devices"></div></div>
+<div class="card"><h2>Audit history &amp; differences</h2><p class="muted">Choose History from a TV card to compare its two latest saved audits. This checks launcher-visible apps and firmware, not running services.</p><div class="tv-list" id="audit-history"><p class="muted">Choose a TV to see saved history.</p></div></div>
+</section>
+<section class="section" id="optimization">
+<div class="card"><div class="inline"><div><h2>Improve Your TV’s Privacy</h2><p class="muted">Review settings that can help reduce tracking, limit personalized ads, and give you more control over your TV. Nothing changes automatically.</p></div><span class="pill">PRIVACY</span></div>
+<label for="optimization-tv">Select a registered TV</label><select id="optimization-tv"></select>
+<div class="actions"><button class="button" id="optimization-reload">Reload profile</button><button class="button primary" id="optimization-audit">Run fresh audit</button></div>
+<div class="connection-status" id="optimization-message" role="status">Select a registered TV to view its checklist.</div>
+<div class="stats" id="optimization-stats"></div>
+<div class="notice">Checklist statuses and notes are <strong>your observations</strong>, not readings from the TV. Existing audits cannot verify privacy settings or measure performance. Take a photo or write down the original setting before changing it.</div>
+</div>
+<div class="columns"><div><div id="optimization-checks"></div></div><div>
+<div class="card"><h2>Before / after audit evidence</h2><div class="tv-list" id="optimization-evidence">Choose a TV.</div></div>
+<div class="card"><h2>Safe change workflow</h2><ol><li>Run an audit and record the current TV setting.</li><li>Choose an item below and follow the TV-side instructions.</li><li>Mark <strong>Applied — unverified</strong> immediately after changing it.</li><li>Validate the TV still plays content and mark <strong>Verified</strong> only after checking.</li><li>Run another audit and compare installed apps/firmware.</li></ol><p class="muted">The app does not touch the service menu, alter firmware, block domains, or root the TV.</p></div>
+</div></div>
+</section>
+<section class="section" id="manage">
+<div class="columns"><div>
+<div class="card"><div class="inline"><h2>Your TVs</h2><button class="button primary" id="start-setup">+ Add another TV</button></div><div class="tv-list" id="tvlist"><p class="muted">Loading saved TVs…</p></div></div>
+<details class="card"><summary>Other ways to add a TV</summary><p class="muted">The guided setup above is recommended. You can also discover TVs or add an IP manually here.</p><h3>Find TVs on your network</h3><button class="button" id="discover">Search network</button><div aria-live="polite" class="connection-status" id="discovery-status" role="status">Not searched yet.</div><div class="tv-list" id="discovered-tvs"></div><h3>Add by IP address</h3><div class="form-grid"><label>TV name<input id="newtvname" maxlength="48" placeholder="e.g. Basement C9" type="text"/></label><label>TV IP address<input id="newtvhost" inputmode="decimal" placeholder="e.g. 192.168.4.81" spellcheck="false" type="text"/></label></div><div class="actions"><button class="button" id="addtv">Save TV</button></div></details>
+</div><div>
+<div class="card"><h2>Move to a new version</h2><p class="muted">Export your TV names, saved audits, and optimization notes. Import them after updating OSphere.</p><div class="actions"><button class="button" id="backup-export">Download backup</button><label class="button" for="backup-file">Import backup</label><input accept=".json,application/json" hidden="" id="backup-file" type="file"/></div><p class="muted">Pairing credentials are deliberately excluded. After importing, the TV may ask you to approve pairing again. Keep backup files private.</p><div class="connection-status" id="backup-status" role="status">No backup action yet.</div></div>
+</div></div>
+</section>
+<section class="section" id="apps"><div class="columns"><div class="card"><div class="inline"><h2>Installed app inventory</h2><span class="pill" id="appcount"></span></div><input aria-label="Search installed apps" id="search" placeholder="Search apps…" type="search"/><div id="appslist"></div></div><div class="card"><h2>Safe cleanup plan</h2><p>Select apps marked removable. We'll generate a review plan and protect system apps.</p><div class="notice">No apps will be uninstalled by this workflow. Removal is performed through the TV's normal edit interface.</div><div class="muted" id="selection">0 apps selected</div><div class="actions"><button class="button primary" disabled="" id="plan">Create dry-run plan</button><button class="button" id="clear">Clear</button></div><pre hidden="" id="output"></pre></div></div></section>
+<section class="section" id="apphub">
+<div class="hub-hero card"><div><h2>More apps for your LG TV</h2><p>Explore compatible webOS apps and install a trusted .ipk package through LG Developer Mode. No root or Android APKs.</p></div><div aria-hidden="true" class="hub-hero-icon">▦</div></div>
+<div class="hub-grid">
+<div class="card"><h2>Explore apps</h2><div class="hub-app"><span class="hub-icon">▶</span><div><strong>Moonfin</strong><small>Alternative player for Jellyfin · webOS package available</small><a href="https://github.com/Moonfin-Client/Smart-TV/releases" rel="noopener noreferrer" target="_blank">Get Moonfin IPK ↗</a></div></div><div class="hub-app"><span class="hub-icon">◉</span><div><strong>Jellyfin for webOS</strong><small>Official player · keep it while testing alternatives</small><a href="https://github.com/jellyfin/jellyfin-webos" rel="noopener noreferrer" target="_blank">Project page ↗</a></div></div><div class="hub-app"><span class="hub-icon">⌂</span><div><strong>OSphere Home</strong><small>Our independent, optional launcher app</small><button class="button" data-go="home-designer" id="hub-launcher-link">Design OSphere Home</button></div></div><p class="muted">Availability and playback compatibility vary by TV model and firmware. OSphere does not download third-party packages automatically.</p></div>
+<div class="card guide-panel"><div class="guide-intro"><span class="pill">GUIDED SETUP</span><h2>Get ready to install TV apps</h2><p>Follow these four steps once per TV. OSphere checks your computer, but you'll approve pairing on the TV.</p></div>
+<div aria-label="Developer setup steps" class="guide-timeline"><span><b>1</b> TV ready</span><span><b>2</b> Install tools</span><span><b>3</b> Connect TV</span><span><b>4</b> Check &amp; install</span></div>
+<div class="guide-check"><div><strong id="hub-tools-title">Developer tools not checked yet</strong><p aria-live="polite" class="muted" id="hub-tools" role="status">Click below to check LG developer tools on this computer.</p></div><button class="button" id="hub-check-tools" type="button">Check LG tools</button></div>
+<section aria-label="Your developer setup progress" class="tutorial-progress" id="tutorial-progress"><div class="progress-top"><div><span class="pill">YOUR SETUP JOURNEY</span><h3>Pick up where you left off</h3><p class="muted">Check off what you have completed. OSphere saves progress on this browser, separately for each TV.</p></div><div class="progress-numbers"><strong id="tutorial-progress-count">0 of 4</strong><small>steps complete</small></div></div><div aria-label="Developer setup progress" aria-valuemax="4" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="tutorial-progress-bar" role="progressbar"><div id="tutorial-progress-fill"></div></div><div class="progress-actions"><button class="button primary" id="tutorial-resume" type="button">Start setup</button><button class="button" id="tutorial-reset" type="button">Start over</button></div><p aria-live="polite" class="muted progress-saved" id="tutorial-progress-feedback" role="status">Progress is private to this browser. No connection settings are changed when you check a step.</p></section><details class="guide-step-card" data-progress-step="0" open=""><summary><span class="guide-number">1</span><span><strong>Get your TV ready</strong><small>Create your LG account, install Developer Mode, then enable it</small></span><span class="guide-chevron">⌄</span></summary>
+<div class="guide-inner">
+<div class="tv-mini-nav" id="tv-mini-nav" aria-label="TV preparation walkthrough"><strong id="tv-mini-count">Step 1 of 6</strong><div class="actions"><button class="button" id="tv-mini-back" type="button">← Previous</button><button class="button primary" id="tv-mini-next" type="button">Next →</button></div></div>
+<div aria-hidden="true" class="guide-art"><svg role="presentation" viewbox="0 0 320 118"><rect fill="#0b2939" height="85" rx="12" stroke="#75d9ca" stroke-width="2" width="85" x="12" y="14"></rect><circle cx="54" cy="41" fill="#66ccb9" r="13"></circle><path d="M29 76c1-23 49-23 51 0" fill="#66ccb9"></path><text fill="#d5f9ef" font-size="10" x="29" y="93">LG account</text><path d="M105 55h27m-7-7 7 7-7 7" fill="none" stroke="#78dacc" stroke-width="3"></path><rect fill="#0d2638" height="78" rx="10" stroke="#78dacc" stroke-width="2.5" width="164" x="142" y="17"></rect><rect fill="#1a4e5a" height="51" rx="5" width="138" x="155" y="30"></rect><text fill="#f2fff9" font-size="11" x="171" y="47">Developer Mode</text><rect fill="#248977" height="18" rx="8" width="51" x="170" y="55"></rect><text fill="#ffffff" font-size="11" x="181" y="68">ON ✓</text><path d="M208 96v12m-26 0h53" stroke="#78dacc" stroke-width="3"></path></svg></div>
+<p class="helper-note"><strong>Why do this?</strong> Developer Mode lets OSphere install compatible custom webOS apps after you approve the setup. It's free and doesn't require rooting your TV. You only have to prepare each TV once, although the developer session needs periodic renewal.</p>
+<div class="tv-ready-step"><span class="tv-ready-count">1</span><div><h4>Connect the TV to the internet</h4><p>Turn on your LG TV. Open <strong>Settings → All Settings → Network</strong> (or <strong>General → Network</strong> on newer webOS versions). Confirm Wi-Fi or Ethernet shows a working internet connection. The computer running OSphere should be on the same local network when you pair it later.</p><label class="ready-check"><input data-tv-ready="0" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-step"><span class="tv-ready-count">2</span><div><h4>Create an LG Developer account — or sign in</h4><p>On a phone or computer, open the <a href="https://webostv.developer.lge.com/" rel="noopener noreferrer" target="_blank">official LG webOS Developer website ↗</a>.</p>
+<div class="ready-choice"><div><strong>New to LG Developer?</strong><ol><li>Choose <b>SIGN IN</b> on the LG developer website.</li><li>Select the option to <b>create an LG account</b> or <b>sign up</b>.</li><li>Enter your email address, choose a strong password, and complete any requested verification or agreements.</li><li>Return to the developer website and sign in. Complete any remaining registration prompts.</li></ol></div><div><strong>Already have an LG account?</strong><ol><li>Choose <b>SIGN IN</b> on the developer website.</li><li>Enter your existing LG account email and password.</li><li>Complete any requested developer registration, verification, or terms acceptance.</li><li>Confirm you can access the developer website while signed in.</li></ol></div></div>
+<p class="helper-note">Use the <strong>same email and password</strong> later in the Developer Mode app on your TV. A regular TV sign-in doesn't always mean developer-site registration has been completed. If the sign-in control isn't visible, try LG's <a href="https://webostv.developer.lge.com/login" rel="noopener noreferrer" target="_blank">direct sign-in page ↗</a>. Don't enter your LG password into OSphere.</p>
+<label class="ready-check"><input data-tv-ready="1" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-step"><span class="tv-ready-count">3</span><div><h4>Find and install the official Developer Mode app</h4><ol><li>On your TV remote, press <b>Home</b> (house icon).</li><li>Open <b>LG Content Store</b> on older TVs such as the C9/CX, or <b>Apps</b> on newer webOS models.</li><li>Select Search (magnifying glass) and type <b>Developer Mode</b>.</li><li>Select the official LG <b>Developer Mode</b> app and choose <b>Install</b>.</li><li>When installation finishes, choose <b>Launch</b> or find the app in your Home app list.</li></ol><p class="helper-note">Can't find it? Check that your TV is online, its LG store region is supported, and you're searching for “Developer Mode,” not “Developer Tools.” Store layout varies by model and firmware.</p><label class="ready-check"><input data-tv-ready="2" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-step"><span class="tv-ready-count">4</span><div><h4>Sign in to the Developer Mode app on your TV</h4><ol><li>Open the newly installed <b>Developer Mode</b> app.</li><li>At its sign-in screen, enter the <b>LG Developer website email and password</b> from step 2.</li><li>Select <b>Sign In</b> using your TV remote.</li><li>Wait until the app opens its settings screen and shows <b>Dev Mode Status</b>.</li></ol><p>If the sign-in fails, first confirm you can log in on the developer website, finish any email verification, and carefully reenter your password. If you see Korean text saying <b>“이메일 아이디 추가 실패”</b>, it means the email ID could not be added; check account registration and try again.</p><label class="ready-check"><input data-tv-ready="3" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-step"><span class="tv-ready-count">5</span><div><h4>Turn Developer Mode on and restart</h4><ol><li>Inside the TV's Developer Mode app, find <b>Dev Mode Status</b>.</li><li>Switch it from <b>OFF</b> to <b>ON</b>.</li><li>Approve the restart or reboot prompt. Allow the TV to restart fully.</li><li>Open the <b>Developer Mode</b> app again after the TV comes back on.</li><li>Verify that <b>Dev Mode Status: ON</b> is displayed.</li></ol><label class="ready-check"><input data-tv-ready="4" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-step"><span class="tv-ready-count">6</span><div><h4>Turn on Key Server for your computer</h4><ol><li>While still in the Developer Mode app, locate <b>Key Server</b>.</li><li>Switch <b>Key Server</b> to <b>ON</b>.</li><li>Locate the <b>six-character Passphrase</b>, usually near the lower-left area of the Developer Mode screen.</li><li>Keep the TV on for the pairing step later in this guide.</li></ol><p><strong>Privacy:</strong> Type that passphrase only into your own computer's Terminal when LG asks for it in Step 3. Never paste it into OSphere or share it with anyone.</p><label class="ready-check"><input data-tv-ready="5" type="checkbox"/><span>I've completed this step</span></label></div></div>
+<div class="tv-ready-done"><strong>Before moving to Step 2, confirm:</strong><ul><li>The TV is connected to the internet.</li><li>You have successfully signed in to the Developer Mode app.</li><li><b>Dev Mode Status</b> reads <b>ON</b>.</li><li><b>Key Server</b> reads <b>ON</b>.</li></ul></div>
+<details class="guide-advanced"><summary>Already set up Developer Mode? Skip to the short check</summary><p>Open Developer Mode, confirm <b>Dev Mode Status ON</b>, enable <b>Key Server ON</b>, and keep the TV powered on. Continue to Step 2 to install LG's computer tools if needed.</p></details>
+<p class="muted">Developer Mode has a limited session time. Use <b>EXTEND</b> inside the TV app while the session is still active; otherwise developer-installed apps may be removed when the session expires.</p>
+<a href="https://webostv.developer.lge.com/develop/getting-started/developer-mode-app" rel="noopener noreferrer" target="_blank">LG's official Developer Mode instructions ↗</a>
+<div class="step-completion"><div><strong id="tutorial-step-0-state">Not finished</strong><small>Finish all six TV preparation tasks below first.</small></div><button class="button tutorial-step-done" data-complete="0" type="button">Mark step complete</button><button class="button tutorial-next" data-next="0" type="button">Next step →</button></div></div></details>
+<details class="guide-step-card" data-progress-step="1" open=""><summary><span class="guide-number">2</span><span><strong>Install LG tools on your computer</strong><small>Choose your operating system, then copy the commands</small></span><span class="guide-chevron">⌄</span></summary>
+<div class="guide-inner"><div aria-label="Choose your computer" class="os-tabs" role="group"><button aria-pressed="true" class="button active" id="guide-mac" type="button"> Mac</button><button aria-pressed="false" class="button" id="guide-windows" type="button">⊞ Windows</button></div>
+<div aria-hidden="true" class="guide-art"><svg role="presentation" viewbox="0 0 320 110"><rect fill="#071724" height="88" rx="12" stroke="#608da2" stroke-width="2" width="210" x="55" y="6"></rect><rect fill="#253d51" height="16" rx="10" width="210" x="55" y="6"></rect><circle cx="69" cy="14" fill="#f8a8a8" r="3"></circle><circle cx="80" cy="14" fill="#ffd28b" r="3"></circle><circle cx="91" cy="14" fill="#85e8c3" r="3"></circle><text fill="#8fe6d7" font-family="monospace" font-size="12" x="70" y="46">$ npm install -g</text><text fill="#b6d8e5" font-family="monospace" font-size="12" x="70" y="63">  @webos-tools/cli</text><text fill="#85e8c3" font-family="monospace" font-size="11" x="70" y="80">✓ tools ready</text><rect fill="#6c9cae" height="5" rx="2" width="50" x="135" y="94"></rect></svg></div>
+<p class="guide-platform-tip" id="guide-open-terminal">On your Mac: open <b>Terminal</b> using Spotlight (⌘ + Space), type Terminal, and press Return.</p>
+<p><b>A. Check Node.js</b> (required for OSphere and LG tools)</p><div class="command-line"><code>node -v &amp;&amp; npm -v</code><button class="button copy-guide" data-copy="node -v &amp;&amp; npm -v">Copy</button></div><p class="muted">Both should show version numbers. Otherwise install <a href="https://nodejs.org/en/download" rel="noopener noreferrer" target="_blank">Node.js ↗</a> and reopen the terminal.</p>
+<p><b>B. Install the LG developer tools</b></p><div class="command-line"><code>npm install -g @webos-tools/cli</code><button class="button copy-guide" data-copy="npm install -g @webos-tools/cli">Copy</button></div>
+<p><b>C. Verify that the tools work</b></p><div class="command-line"><code>ares -V</code><button class="button copy-guide" data-copy="ares -V">Copy</button></div>
+<details class="guide-troubleshoot" id="guide-eacces"><summary>Getting “EACCES: permission denied” on Mac? Open the fix</summary><div id="guide-eacces-body"><p>macOS blocked npm from writing to a protected global folder. Use a folder you own instead. <b>Don't run npm with sudo.</b></p><p><b>1. Create a user-owned folder for global tools</b></p><div class="command-line"><code>mkdir -p "$HOME/.npm-global" &amp;&amp; npm config set prefix "$HOME/.npm-global"</code><button class="button copy-guide" data-copy='mkdir -p "$HOME/.npm-global" &amp;&amp; npm config set prefix "$HOME/.npm-global"'>Copy</button></div><p><b>2. Update your Mac terminal path</b></p><div class="command-line"><code>echo 'export PATH="$HOME/.npm-global/bin:$PATH"' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</code><button class="button copy-guide" data-copy="echo &#39;export PATH=&quot;$HOME/.npm-global/bin:$PATH&quot;' &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc">Copy</button></div><p><b>3. Retry the LG CLI installation</b></p><div class="command-line"><code>npm install -g @webos-tools/cli</code><button class="button copy-guide" data-copy="npm install -g @webos-tools/cli">Copy</button></div><p class="helper-note">This fixes the common /usr/local/lib/node_modules EACCES error without changing permissions on system folders.</p></div></details>
+<p class="muted">OSphere does not run these commands for you. They install software on the computer hosting OSphere, not on the TV.</p><a href="https://webostv.developer.lge.com/develop/tools/cli-installation" rel="noopener noreferrer" target="_blank">Official LG CLI instructions ↗</a><div class="step-completion"><div><strong id="tutorial-step-1-state">Not finished</strong><small>Tick this after you have completed this stage.</small></div><button class="button tutorial-step-done" data-complete="1" type="button">Mark step complete</button><button class="button tutorial-next" data-next="1" type="button">Next step →</button></div></div></details>
+<details class="guide-step-card" data-progress-step="2"><summary><span class="guide-number">3</span><span><strong>Connect your TV</strong><small>Name the connection, retrieve its key, and verify pairing</small></span><span class="guide-chevron">⌄</span></summary>
+<div class="guide-inner"><div aria-hidden="true" class="guide-art"><svg role="presentation" viewbox="0 0 320 112"><rect fill="#0b2535" height="75" rx="9" stroke="#84dccf" stroke-width="3" width="116" x="19" y="21"></rect><rect fill="#154454" height="44" rx="4" width="85" x="35" y="35"></rect><text fill="#d7f5ef" font-size="10" x="47" y="52">Key Server</text><text fill="#a2eed4" font-size="12" x="60" y="68">ON</text><path d="M146 58h32" stroke="#77dbcf" stroke-dasharray="6 4" stroke-width="3"></path><path d="m169 51 9 7-9 7" fill="none" stroke="#77dbcf" stroke-width="3"></path><rect fill="#102b3d" height="77" rx="10" stroke="#7298aa" stroke-width="3" width="110" x="190" y="15"></rect><text fill="#b6e9e0" font-size="11" x="203" y="40">Mac / PC</text><text fill="#89dccc" font-size="12" x="203" y="61">✓ Paired</text></svg></div>
+<label for="hub-setup-tv">Current TV (selected at the top of OSphere)</label><select id="hub-setup-tv" disabled aria-label="Current TV for Developer Mode setup"><option value="">Loading your selected TV…</option></select><p class="muted">To switch TVs, use <b>Current TV</b> in the page header. This guide always follows that selection.</p>
+<div class="alias-heading"><label for="hub-setup-alias">Developer connection name</label><button class="button" id="hub-reset-alias" type="button">Use suggested name</button></div><input id="hub-setup-alias" maxlength="40" placeholder="e.g. basementtvcx" type="text" value="" autocapitalize="off" autocomplete="off" spellcheck="false"><p class="muted" id="hub-alias-status" role="status" aria-live="polite">OSphere suggests a lowercase name automatically. You can edit it before registering the TV.</p><p class="muted">Already connected? OSphere keeps the existing LG connection name—even if you rename the TV.</p>
+<p class="guide-selected" id="hub-selected-host">Choose a registered TV above to see its IP address.</p>
+<div class="pairing-start"><h3>Follow these steps on your computer</h3><p>Keep the Developer Mode app open on your TV with <strong>Key Server ON</strong>. In the Terminal or PowerShell window on your computer, do one action at a time. The example below updates to match the TV and connection name selected above.</p></div>
+<div class="pairing-step"><span class="pairing-count">1</span><div><h4>Open Terminal (Mac) or PowerShell (Windows)</h4><p><strong>Mac:</strong> Press <kbd>Command</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Return</kbd>.<br/><strong>Windows:</strong> Open Start, search <b>PowerShell</b>, and press Enter.</p><p class="helper-note">You will type commands on your computer, not in the TV's search box and not in OSphere.</p></div></div>
+<div class="pairing-step"><span class="pairing-count">2</span><div><h4>Start LG's device setup</h4><p>Copy this command, paste it into Terminal, and press <kbd>Return</kbd> or <kbd>Enter</kbd>:</p><div class="command-line"><code>ares-setup-device</code><button class="button copy-guide" data-copy="ares-setup-device">Copy</button></div><p><strong>What you should see:</strong> a list of any devices you already added, followed by a menu with <code>add</code>, <code>modify</code>, and <code>remove</code>.</p><div class="terminal-example">? Select: (Use arrow keys)<br/><strong>❯ add</strong><br/>  modify<br/>  remove</div><p>Use the <kbd>↑</kbd>/<kbd>↓</kbd> arrow keys to highlight <strong>add</strong>, then press <kbd>Enter</kbd>. If you already registered this TV, choose <b>modify</b> instead of creating a duplicate.</p></div></div>
+<div class="pairing-step"><span class="pairing-count">3</span><div><h4>Answer each setup question</h4><p>LG asks several questions, one after another. Use these values for your selected TV:</p><div class="pairing-fields"><div><span>Device Name</span><strong id="hub-walk-alias">livingroomCX</strong><small>The connection name you entered above</small></div><div><span>Device IP address</span><strong id="hub-walk-host">Choose a TV above</strong><small>Must match the TV's current IP</small></div><div><span>Device Port</span><strong>9922</strong><small>Developer Mode connection port</small></div><div><span>SSH user</span><strong>prisoner</strong><small>Type exactly as shown</small></div><div><span>Description</span><strong>LG TV in OSphere</strong><small>Optional; any helpful description works</small></div><div><span>Set default?</span><strong>Yes or No</strong><small>Yes if this is your main TV; either works</small></div><div><span>Save?</span><strong>Yes</strong><small>Confirms the new entry</small></div></div><p><strong>How to answer:</strong> Type each value at its prompt, then press <kbd>Enter</kbd>. For Yes/No menus, use the arrow keys if prompted. There is <strong>no TV password to enter</strong> during normal LG Developer Mode registration.</p><p class="helper-note">If your CLI offers different prompts, follow the onscreen labels. The device name must match the name used in the next two commands.</p></div></div>
+<div class="pairing-step"><span class="pairing-count">4</span><div><h4>Make sure LG saved your TV</h4><p>After saving, run this command:</p><div class="command-line"><code>ares-setup-device --list</code><button class="button copy-guide" data-copy="ares-setup-device --list">Copy</button></div><p><strong>Success looks like:</strong> your connection name beside <code>prisoner@YOUR_TV_IP:9922</code>. This confirms that the computer saved the address, <em>not</em> that the TV is paired.</p><div class="terminal-example"><span id="hub-list-example">livingroomCX  prisoner@192.168.x.x:9922  ssh  tv</span></div></div></div>
+<div class="pairing-step"><span class="pairing-count">5</span><div><h4>Turn on Key Server and get your private developer key</h4><p>Look at the <strong>Developer Mode</strong> app on your TV. Confirm <strong>Dev Mode Status: ON</strong> and <strong>Key Server: ON</strong>. Find the six-character <strong>Passphrase</strong> shown toward the bottom of the TV screen.</p><p>Now run:</p><div class="command-line"><code id="hub-key-command">ares-novacom --device livingroomCX --getkey</code><button class="button" id="hub-copy-key">Copy</button></div><div class="terminal-example">input passphrase: <span class="terminal-muted">[type the six characters from your TV]</span></div><p>Type the passphrase <strong>in Terminal only</strong> and press Enter. It is case-sensitive. Don't enter your LG account password, and don't share the passphrase in chat or paste it into OSphere. Your terminal may not display characters as you type—this can be normal.</p><p><strong>Success:</strong> the command completes without an SSH-key error. This creates or retrieves the key used for the developer connection.</p></div></div>
+<div class="pairing-step"><span class="pairing-count">6</span><div><h4>Check the connection to the actual TV</h4><p>Copy and run:</p><div class="command-line"><code id="hub-test-command">ares-device --system-info --device livingroomCX</code><button class="button" id="hub-copy-test">Copy</button></div><p><strong>Success looks like:</strong> several lines of TV information, such as <code>modelName</code> and <code>firmwareVersion</code>. That means the developer connection works. You can then return to <strong>App Hub → Install a webOS app</strong>.</p><p class="helper-note">OSphere's ordinary TV scan is different from this developer connection. A successful regular scan does not mean custom app installation is ready.</p></div></div>
+<div class="pairing-live-check"><h4>Test pairing directly in OSphere</h4><p>Once you have retrieved your developer key, confirm the Current TV and LG connection name above. This runs a read-only system information check; no apps or settings are changed.</p><button class="button primary" id="hub-test-pairing" type="button">Test developer connection</button><p id="hub-pairing-result" class="muted" role="status" aria-live="polite">Not tested yet.</p></div>
+<details class="guide-troubleshoot pairing-errors"><summary>Connection not working? Find your error</summary><div>
+<p><strong>“ares-setup-device: command not found”</strong><br/>Return to Step 2, install the LG CLI, then reopen Terminal and run <code>ares -V</code>.</p>
+<p><strong>“No matched device” or unknown device</strong><br/>Run <code>ares-setup-device --list</code>. Make sure your connection name matches exactly, including capital letters.</p>
+<p><strong>“Connection refused” or timeout</strong><br/>Check that the TV is powered on, Developer Mode and Key Server are ON, the TV and computer are on the same reachable network, and the IP address has not changed. Port 9922 is for developer pairing, not OSphere's normal connection.</p>
+<p><strong>“Failed to get SSH private key” or passphrase rejected</strong><br/>Reopen Developer Mode, switch Key Server ON, carefully reenter the six-character passphrase (matching uppercase/lowercase), and run the key command again.</p>
+<p><strong>Already registered the TV, but its IP changed?</strong><br/>Run <code>ares-setup-device</code>, choose <b>modify</b>, select that device, and update its IP. Then repeat the key and system-info checks if needed.</p>
+</div></details>
+<a href="https://webostv.developer.lge.com/develop/getting-started/developer-mode-app" rel="noopener noreferrer" target="_blank">LG's official illustrated setup guide ↗</a>
+</input><div class="step-completion"><div><strong id="tutorial-step-2-state">Not finished</strong><small>Tick this after you have completed this stage.</small></div><button class="button tutorial-step-done" data-complete="2" type="button">Mark step complete</button><button class="button tutorial-next" data-next="2" type="button">Next step →</button></div></div></details>
+<details class="guide-step-card" data-progress-step="3"><summary><span class="guide-number">4</span><span><strong>Check setup & install an app</strong><small>Verify LG tools, inspect an IPK, and approve installation</small></span><span class="guide-chevron">⌄</span></summary><div class="guide-inner"><ol><li>Click <b>Check LG tools</b> near the top to detect the LG CLI on this computer. Then use <b>Test developer connection</b> in Step 3 to check TV pairing.</li><li>Select a trusted webOS <code>.ipk</code> in <b>Install a webOS app</b> below.</li><li>Click <b>Check package</b>, review the current TV and verified developer connection, then confirm installation.</li></ol><p class="helper-note">A successful CLI check doesn't prove a TV is paired. Use the connection test in Step 3. Apps installed using Developer Mode may disappear when its session expires.</p><div class="step-completion"><div><strong id="tutorial-step-3-state">Not finished</strong><small>Tick this after you have completed this stage.</small></div><button class="button tutorial-step-done" data-complete="3" type="button">Mark step complete</button><button class="button tutorial-next" data-next="3" hidden="" type="button">Back to overview</button></div></div></details>
+<details class="guide-advanced"><summary>Show configured developer devices (advanced)</summary><pre id="hub-devices">Not checked yet</pre></details>
+<p aria-live="polite" class="muted" id="hub-guide-feedback" role="status"></p></div>
+</div>
+<div class="card"><h2>Install a webOS app</h2><p>Choose an .ipk file from your computer. OSphere checks its package format and shows the app identifier before requesting installation.</p><label for="hub-file">Choose IPK package</label><input accept=".ipk" id="hub-file" type="file"><div class="actions"><button class="button primary" id="hub-inspect">Check package</button></div><div aria-live="polite" class="connection-status" id="hub-package" role="status">No file selected. Nothing has been installed.</div><div class="developer-target" aria-live="polite"><div><small>SELECTED TV</small><strong id="hub-target-name">No TV selected</strong></div><div><small>TV IP</small><strong id="hub-target-ip">—</strong></div><div><small>DEVELOPER CONNECTION</small><strong id="hub-target-alias">Not configured</strong></div><p id="hub-target-status" class="muted">Choose a TV using Current TV at the top.</p><button type="button" class="button" id="hub-manage-target">Manage TV settings</button><button type="button" class="button" id="hub-refresh-target">Refresh connection status</button></div><div class="card repair-card"><h3>Developer connection help</h3><p>If several connections point to this TV, OSphere can test each one and remember the working connection. No command-line changes or app installs are made during this check.</p><button class="button" id="repair-find" type="button">Find my developer connections</button><div id="repair-results" aria-live="polite"></div></div><div class="hub-install-area" hidden="" id="hub-install-area"><label class="consent-label"><input id="hub-consent" type="checkbox"> I've confirmed the package source and target TV, and approve installation.</input></label><div class="actions"><button class="button primary" disabled="" id="hub-install">Install app on TV</button></div></div><pre hidden="" id="hub-output"></pre><div class="notice">Only the explicit install button makes a TV change. Package checks do not install anything. This does not replace LG Home or modify firmware. Developer Mode installations may expire.</div></input></div>
+</section>
+<section class="section" id="home-designer">
+<div class="card">
+  <h2>Design your TV home screen</h2>
+  <p>Choose a theme and the app shortcuts you want on your TV.</p>
+  <div class="actions">
+    <button class="button primary" id="design-save" type="button">Save design</button>
+    <button class="button" id="v18-preview-open" type="button">Preview saved layout</button>
+    <a class="button" href="#studio-profiles">Household profiles</a>
+    <button class="button" id="design-build" type="button">Build TV app</button>
+    <button class="button" data-go="install" type="button">Go to installation</button>
+  </div>
+  <p id="design-feedback" aria-live="polite" class="muted">Choose a TV to get started.</p>
+  <p id="v18-preview-help" class="muted">Use Preview saved layout to test the last saved design with the arrow keys and Enter.</p>
+<div class="premium-intro" id="design-themes">
+<h3>TV themes</h3>
+<div class="theme-family-tabs" role="tablist" aria-label="Launcher layout">
+ <button type="button" id="theme-tab-tv" role="tab" aria-selected="false" aria-controls="theme-panel-tv" data-theme-family="tv" tabindex="-1">OSphere TV</button>
+ <button type="button" id="theme-tab-os" role="tab" aria-selected="true" aria-controls="theme-panel-os" data-theme-family="os">OSphere OS</button>
+ <button type="button" id="theme-tab-minimal" role="tab" aria-selected="false" aria-controls="theme-panel-minimal" data-theme-family="minimal" tabindex="-1">OSphere Minimal</button>
+</div>
+<div id="theme-panel-tv" role="tabpanel" aria-labelledby="theme-tab-tv" hidden>
+<p class="theme-family-description">Full-screen hero, floating app dock, and wide media shelves.</p>
+<div class="theme-options">
+<button type="button" class="theme-choice" data-theme="osphere-tv"><span class="theme-swatch sw-osphere-tv"></span><b>Cinematic</b><small>Warm sunset glass</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-tv-minimal"><span class="theme-swatch sw-minimal"></span><b>Minimal OLED</b><small>Pure black and silver</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-tv-glass"><span class="theme-swatch sw-glass"></span><b>Ambient Glass</b><small>Cool teal glass</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-tv-neon"><span class="theme-swatch sw-neon"></span><b>Neon Pulse</b><small>Cyan and magenta</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-tv-family"><span class="theme-swatch sw-family"></span><b>Family Hub</b><small>Warm peach and lilac</small></button>
+</div>
+</div>
+<div id="theme-panel-os" role="tabpanel" aria-labelledby="theme-tab-os">
+<p class="theme-family-description">Side navigation and a compact home screen.</p>
+<div class="theme-options">
+<button type="button" class="theme-choice" data-theme="easy-read"><span class="theme-swatch sw-easy-read"></span><b>Easy Read</b><small>Large labels and clear remote focus</small></button>
+<button type="button" class="theme-choice" data-theme="contrast"><span class="theme-swatch sw-contrast"></span><b>High Contrast</b><small>Pure black, white text, yellow focus</small></button>
+<button type="button" class="theme-choice" data-theme="cinematic"><span class="theme-swatch sw-cinematic"></span><b>Cinematic Glass</b><small>Film-like atmosphere</small></button>
+<button type="button" class="theme-choice" data-theme="minimal"><span class="theme-swatch sw-minimal"></span><b>Minimal OLED</b><small>Dark and quiet</small></button>
+<button type="button" class="theme-choice" data-theme="neon"><span class="theme-swatch sw-neon"></span><b>Neon Pulse Gaming</b><small>Arcade-inspired glow</small></button>
+<button type="button" class="theme-choice" data-theme="glass"><span class="theme-swatch sw-glass"></span><b>Ambient Glass</b><small>Soft translucent panels</small></button>
+<button type="button" class="theme-choice" data-theme="retro"><span class="theme-swatch sw-retro"></span><b>Retro Future</b><small>Playful and nostalgic</small></button>
+<button type="button" class="theme-choice" data-theme="family"><span class="theme-swatch sw-family"></span><b>Family Hub</b><small>Big, easy-to-read tiles</small></button>
+<button type="button" class="theme-choice" data-theme="entertainment"><span class="theme-swatch sw-entertainment"></span><b>Monochrome Luxe</b><small>Silver glass finish</small></button>
+</div>
+</div>
+<div id="theme-panel-minimal" role="tabpanel" aria-labelledby="theme-tab-minimal" hidden>
+<p class="theme-family-description">A centered clock and one shortcut row for favorites and TV controls.</p>
+<div class="theme-options">
+<button type="button" class="theme-choice" data-theme="osphere-minimal-ember"><span class="theme-swatch sw-minimal-ember"></span><b>Ember Drift</b><small>Vermilion and midnight blue</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-minimal"><span class="theme-swatch sw-minimal-liquid"></span><b>Liquid Horizon</b><small>Blue mountain lake</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-minimal-white"><span class="theme-swatch sw-minimal-white"></span><b>Pure White</b><small>Warm ivory</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-minimal-obsidian"><span class="theme-swatch sw-minimal-obsidian"></span><b>Obsidian</b><small>Black and silver</small></button>
+<button type="button" class="theme-choice" data-theme="osphere-minimal-spatial"><span class="theme-swatch sw-minimal-spatial"></span><b>Spatial Flow</b><small>Violet and cyan</small></button>
+</div>
+</div>
+</div>
+<div class="home-builder"><div class="builder-controls">
+<label class="design-check"><input type="checkbox" id="design-clock" checked> Show clock on TV</label>
+<h3>App shortcuts</h3>
+<p class="muted">Drag shortcuts or use the arrows to change their order on the TV.</p>
+<div class="actions design-history">
+  <button class="button" type="button" id="studio-undo" disabled>Undo</button>
+  <button class="button" type="button" id="studio-redo" disabled>Redo</button>
+</div>
+<div id="design-items"></div>
+<label for="design-app">Add an app</label><select id="design-app"></select><button class="button" id="design-add" type="button">+ Add shortcut</button>
+<div class="app-library-settings">
+ <h3>TV app library</h3>
+ <p id="design-app-library-status" class="muted">Scan the selected TV to include its app list in your next build.</p>
+ <button class="button" type="button" data-go="overview">Go to TV scan</button>
+ <label class="design-check"><input type="checkbox" id="design-live-homechooser" disabled> Use Home Chooser for live apps and HDMI inputs</label>
+ <small>For a rooted TV with Home Chooser 0.2.0 or later. Open Home Chooser once before installing this build. OSphere requests its application permission to read the app list.</small>
+</div>
+</div>
+<div class="studio-preview-column">
+<h3>TV preview</h3>
+<p class="muted">Updates as you edit. Select Save design to keep your changes.</p>
+<button class="button" type="button" id="design-preview-home" hidden>Preview TV theme</button>
+<div id="studio-tv-viewport"><iframe id="studio-tv-preview" title="Live OSphere Home TV layout" hidden></iframe></div>
+</div>
+</div><div class="card jellyfin-card" id="jellyfin-home-panel"><div class="jf-heading"><div><h2>Bring your Jellyfin library home</h2><p>Pair directly from OSphere Home on the TV. Connect here only if you also want a saved media snapshot in the desktop preview and TV package.</p></div><span class="jf-state" id="jf-connection-state">Not connected</span></div>
+<div class="jf-columns"><div><label for="jf-url">Jellyfin server address</label><input id="jf-url" placeholder="http://192.168.4.20:8096" autocomplete="off" spellcheck="false"/><label for="jf-key">Jellyfin API key</label><input id="jf-key" type="password" placeholder="Paste the API key from Jellyfin Dashboard" autocomplete="off"/><p class="muted">In Jellyfin, open Dashboard → API Keys and create a key for OSphere. The key stays on this Mac and is never included in the TV package.</p><div class="actions"><button class="button primary" type="button" id="jf-connect">Connect Jellyfin</button><button class="button" type="button" id="jf-refresh">Refresh media</button></div><label for="jf-user">Jellyfin profile</label><select id="jf-user"><option value="">Connect first</option></select><label for="jf-mode">Adult hero banner</label><select id="jf-mode"><option value="auto">Automatic on paired TVs</option><option value="theme">Theme artwork</option><option value="resume">Continue Watching</option><option value="latest">Recently Added</option></select><p class="muted">After Quick Connect pairing on the TV, the automatic banner features Continue Watching with Recently Added as a fallback. For a desktop snapshot, choose a media category and refresh.</p><button class="button" type="button" id="jf-disconnect">Remove Jellyfin connection from OSphere</button></div>
+<div class="jf-live"><strong>Live Jellyfin on the TV</strong><p class="muted">In OSphere Home, choose <b>Connect Jellyfin</b> and approve the Quick Connect code using the account you want to watch with. The TV refreshes its shelves when you return and about every three minutes while Home is open.</p><p class="muted">Open <b>Jellyfin settings</b> on the TV to see the connected account and last successful update, refresh now, switch accounts, or disconnect. In the OSphere TV layout, Jellyfin settings are in the Apps menu.</p><p class="muted">Enable Quick Connect in Jellyfin and use a server address the TV can reach. The optional Local Control snapshot is separate from the TV’s live account.</p></div>
+<div class="jf-preview" id="jf-preview"><div class="jf-preview-art" id="jf-preview-art"><div class="jf-preview-content"><span id="jf-preview-source">JELLYFIN · YOUR LIBRARY</span><h3 id="jf-preview-title">Your next watch begins here</h3><p id="jf-preview-description">Connect Jellyfin, choose a profile and refresh media to preview your library artwork.</p></div></div><p class="muted" id="jf-feedback" role="status" aria-live="polite">Your TV launcher will keep its wallpaper when Jellyfin is unavailable.</p></div></div></div>
+<div class="card" id="studio-profiles">
+<h2>Household profiles</h2>
+<label class="check-label"><input type="checkbox" id="profile-enable"> Ask who’s watching when OSphere Home opens</label>
+<div id="profile-options" hidden>
+<p>Give each profile a name and choose its type. Kids profiles use the approved apps below. Adult profiles unlock with a shared PIN, even offline. The same PIN protects Kids Jellyfin setup.</p>
+<div class="profile-fields">
+ <fieldset class="profile-entry">
+  <legend>Profile 1</legend>
+  <label for="profile-name-1">Name</label><input id="profile-name-1" type="text" maxlength="24" autocomplete="off">
+  <label for="profile-type-1">Type</label><select id="profile-type-1"><option value="kids">Kids</option><option value="adult">Adult</option></select>
+ </fieldset>
+ <fieldset class="profile-entry">
+  <legend>Profile 2</legend>
+  <label for="profile-name-2">Name</label><input id="profile-name-2" type="text" maxlength="24" autocomplete="off">
+  <label for="profile-type-2">Type</label><select id="profile-type-2"><option value="kids">Kids</option><option value="adult">Adult</option></select>
+ </fieldset>
+</div>
+<button type="button" class="button" id="profile-preview-picker">Preview profile picker</button>
+<fieldset id="profile-pin-settings" class="profile-entry">
+<legend>Household PIN</legend>
+<div class="profile-fields">
+ <div><label for="profile-pin">New PIN</label><input id="profile-pin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" aria-describedby="profile-feedback"></div>
+ <div><label for="profile-confirm">Confirm PIN</label><input id="profile-confirm" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></div>
+</div>
+<p class="muted" id="profile-feedback" role="status">Set a PIN with 4–12 digits.</p>
+<button class="button" id="profile-reset-pin" type="button" hidden>Reset PIN and build</button>
+</fieldset>
+<div id="profile-kids-settings">
+<fieldset class="profile-entry" id="profile-kids-jellyfin-settings">
+ <legend>Kids Jellyfin hero</legend>
+ <label class="check-label"><input id="profile-kids-jellyfin" type="checkbox"> Feature Jellyfin artwork in Kids</label>
+ <p class="muted">After installing, open Jellyfin setup from Kids and enter the household PIN. Approve the Quick Connect code while signed in to a restricted Kids user in Jellyfin. Kids falls back to its theme artwork when the library is unavailable.</p>
+</fieldset>
+<fieldset id="profile-kids-themes">
+ <legend>Kids theme</legend>
+ <div class="profile-themes">
+  <label class="profile-theme"><input type="radio" name="kids-theme" value="playroom-pop"><span class="profile-swatch profile-swatch-playroom"></span><strong>Playroom Pop</strong></label>
+  <label class="profile-theme"><input type="radio" name="kids-theme" value="space-explorer"><span class="profile-swatch profile-swatch-space"></span><strong>Space Explorer Club</strong></label>
+  <label class="profile-theme"><input type="radio" name="kids-theme" value="bright"><span class="profile-swatch profile-swatch-bright"></span><strong>Kids Bright</strong></label>
+ </div>
+ <button type="button" class="button" id="profile-preview-kids">Preview Kids on TV layout</button>
+</fieldset>
+<fieldset id="profile-allowlist">
+ <legend>Apps allowed in Kids</legend>
+ <p class="muted">Scan the TV before building to verify the apps you approve.</p>
+ <label class="check-label"><input type="checkbox" id="profile-allow-youtube"> Allow standard YouTube to be approved</label>
+ <p class="muted">Then select YouTube below. Add it under App shortcuts if needed. YouTube uses its own account and content settings.</p>
+ <div id="profile-app-choices"></div>
+</fieldset>
+</div>
+<p class="muted">These profiles apply inside OSphere Home. LG Home and the TV’s system controls have their own settings.</p>
+</div>
+<div class="actions">
+ <button class="button primary" id="profile-build" type="button">Save and build TV app</button>
+ <button class="button" data-go="install" type="button">Go to installation</button>
+</div>
+<p class="muted" id="profile-build-feedback" role="status"></p>
+</div>
+</section>
+<section class="section" id="setup-wizard" aria-label="Set up and install OSphere Home"></section>
+<section class="section" id="install">
+ <div class="columns">
+  <div>
+   <div class="card" id="launcher-connection">
+    <h2>1. Connect to your TV</h2>
+    <p class="muted" id="launcher-target-status">Choose a TV to review its installation options.</p>
+    <label for="launcher-root-status">Installation method</label>
+    <select id="launcher-root-status" disabled>
+     <option value="developer">LG Developer Mode</option>
+     <option value="rooted">Already rooted · Homebrew SSH</option>
+    </select>
+    <div class="launcher-connection-path" id="launcher-rooted" hidden>
+     <h3>Homebrew SSH</h3>
+     <p>On your already-rooted TV, open <b>Homebrew Channel → Settings</b> and enable <b>SSH Server</b>. Reboot the TV if prompted.</p>
+     <label class="consent-label"><input id="launcher-ssh-enabled" type="checkbox"/> SSH Server is enabled in Homebrew Channel.</label>
+     <div class="actions"><button class="button" id="launcher-ssh-check" type="button" disabled>Check SSH on port 22</button></div>
+     <p class="muted" id="launcher-ssh-result" role="status" aria-live="polite"></p>
+    </div>
+    <div class="launcher-connection-path" id="launcher-developer-connection" hidden>
+     <p>On the TV, open LG Developer Mode and make sure its session is active.</p>
+     <div class="actions"><button class="button" id="launcher-developer-check" type="button">Test Developer Mode connection</button></div>
+     <p class="connection-status" id="launcher-developer-result" role="status">Test a paired TV before installing.</p>
+     <details id="launcher-pairing">
+      <summary>Pair or refresh the developer key</summary>
+      <p>Enable <b>Key Server</b> in the TV’s Developer Mode app. Enter the six-character passphrase shown there.</p>
+      <form id="launcher-developer-pair">
+       <label for="launcher-key-phrase">TV passphrase</label>
+       <input id="launcher-key-phrase" type="password" placeholder="6 characters" required minlength="6" maxlength="6" pattern="[a-zA-Z0-9]{6}" autocomplete="off" spellcheck="false"/>
+       <div class="actions"><button class="button" id="launcher-pair-button" type="submit">Pair selected TV</button></div>
+      </form>
+     </details>
+    </div>
+   </div>
+   <div class="card">
+    <h2>2. Build the TV package</h2>
+    <p>Local Control saves your current design and builds an IPK for the selected TV.</p>
+    <p class="muted" id="capability">Checking installed developer tools…</p>
+    <div class="actions">
+     <button class="button primary" type="button" id="build" disabled>Build launcher package</button>
+     <a class="button" id="launcher-download" hidden download>Download IPK</a>
+     <button class="button" type="button" data-go="home-designer">Back to Design Home</button>
+    </div>
+    <pre hidden id="buildlog"></pre>
+   </div>
+   <div class="card">
+    <h2>3. Install and open OSphere Home</h2>
+    <p class="muted" id="launcher-no-target">Add a TV to start installation.</p>
+    <div id="launcher-homebrew-install" hidden>
+     <ol>
+      <li>Download the IPK from Step 2.</li>
+      <li>In <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest" rel="noopener noreferrer" target="_blank">webOS Dev Manager</a>, connect to your TV using the Homebrew SSH option and port <b>22</b>.</li>
+      <li>Open <b>Apps → Install</b> and select the downloaded IPK. Confirm <b>OSphere Home</b> appears in the installed apps list and opens.</li>
+      <li>On the TV, install <b>Home Chooser</b> from Homebrew Channel if needed. Open Home Chooser, select <b>OSphere Home</b>, and confirm <b>Use OSphere Home as Home?</b></li>
+      <li>Restart the TV and press Home to confirm it opens OSphere Home.</li>
+     </ol>
+     <details>
+      <summary>OSphere Home is missing from Home Chooser</summary>
+      <p>Verify <b>OSphere Home</b> is installed on this TV in Dev Manager. Check for an update to <a href="https://repo.webosbrew.org/apps/org.webosbrew.homechooser/" rel="noopener noreferrer" target="_blank">Home Chooser</a> in Homebrew Channel, then close and reopen Home Chooser. If it is still missing, note the Home Chooser version and the OSphere Home version shown in Dev Manager.</p>
+     </details>
+    </div>
+    <div id="launcher-developer" hidden>
+     <p>Review the package for the selected TV. Local Control checks the installed version after sending it.</p>
+     <label class="consent-label"><input id="consent" type="checkbox"/> I approve installing this OSphere Home build on the selected TV.</label>
+     <div class="actions">
+      <button class="button primary" type="button" disabled id="installbtn">Install OSphere Home</button>
+      <button class="button" type="button" id="launcher-check-installed">Check installed version</button>
+     </div>
+     <p class="connection-status" id="launcher-version-result" role="status">Check the version on the selected TV.</p>
+     <pre hidden id="installlog"></pre>
+    </div>
+   </div>
+  </div>
+  <div>
+   <div class="card" id="launcher-developer-setup">
+    <h2>Developer Mode setup</h2>
+    <p>If the TV is new to Developer Mode, follow the LG setup guide. Keep its session active so the launcher stays installed.</p>
+    <div class="actions"><button class="button" type="button" data-go="setup-wizard">Open guided setup</button></div>
+    <a href="https://webostv.developer.lge.com/develop/getting-started/developer-mode-app" rel="noopener noreferrer" target="_blank">Official LG setup guide ↗</a>
+   </div>
+   <section class="card" id="homebrew-readiness" aria-labelledby="homebrew-heading" hidden>
+    <h2 id="homebrew-heading">Homebrew on this TV</h2>
+    <p id="homebrew-target" class="muted">Choose a TV to review its saved scan.</p>
+    <dl class="homebrew-facts">
+     <dt>Model</dt><dd id="homebrew-model">—</dd>
+     <dt>webOS</dt><dd id="homebrew-webos">—</dd>
+     <dt>Firmware</dt><dd id="homebrew-firmware">—</dd>
+     <dt>Last audit</dt><dd id="homebrew-scanned">—</dd>
+     <dt>Homebrew Channel</dt><dd id="homebrew-channel-status">—</dd>
+     <dt>Home Chooser</dt><dd id="homebrew-chooser-status">—</dd>
+    </dl>
+    <p class="muted">These app statuses come from the saved audit. Open either app from LG Home. Opening an app here requires a verified LG Developer Mode connection.</p>
+    <div class="actions">
+     <button type="button" class="button" data-homebrew-app="channel" disabled>Open Homebrew Channel</button>
+     <button type="button" class="button" data-homebrew-app="chooser" disabled>Open Home Chooser</button>
+     <a class="button" href="https://repo.webosbrew.org/apps/org.webosbrew.homechooser/" target="_blank" rel="noopener noreferrer">Home Chooser catalog</a>
+    </div>
+    <p class="muted" id="homebrew-feedback" role="status"></p>
+   </section>
+   <details class="card">
+    <summary>Open OSphere Home with Quick Access</summary>
+    <p>Open OSphere Home on the TV. On a compatible LG remote, hold an unused number key and follow the prompts. Hold <b>0</b> to edit existing shortcuts. Hold your assigned number again to test it.</p>
+   </details>
+  </div>
+ </div>
+</section><div id="toast" role="status"></div></main><script src="/local-control.js"></script><script src="/task-monitor.js"></script><script src="/app.js"></script><script src="/app-icons.js"></script><script src="/home-designer.js"></script><script src="/jellyfin-studio.js"></script><script src="/tutorial-progress.js"></script><script src="/setup-wizard.js"></script></body></html>

@@ -1,0 +1,229 @@
+name: Desktop release
+
+# Builds OSphere Local Control for Windows (NSIS installer + portable) and
+# macOS (Apple Silicon + Intel DMGs). A version tag (v*) also attaches every
+# artifact to a draft GitHub Release for the owner to review and publish.
+#
+# Signing turns on only when these repository secrets exist:
+#   Windows:  WIN_CSC_LINK (base64 .pfx or https link), WIN_CSC_KEY_PASSWORD
+#   macOS:    MAC_CSC_LINK (base64 Developer ID Application .p12), MAC_CSC_KEY_PASSWORD
+#   Notarize: APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+# Without them, Windows builds are unsigned and macOS builds are ad-hoc signed.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24
+      - name: Confirm release version
+        run: |
+          version=$(node -p "require('./desktop/package.json').version")
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match desktop version $version"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check:release
+      - run: npm test
+
+  windows:
+    needs: checks
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      ELECTRON_BUILDER_COMPRESSION_LEVEL: '3'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24
+      - run: npm ci --prefix desktop --ignore-scripts
+      - name: Build the installer and portable app
+        env:
+          # electron-builder signs only when a certificate is provided.
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: npm run --prefix desktop dist:win
+      - name: Install, smoke test and uninstall
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem desktop/release/OSphere-Local-Control-*-Windows-x64.exe
+          if (@($installer).Count -ne 1) { throw 'Expected one Windows installer' }
+          $destination = Join-Path $env:RUNNER_TEMP 'osphere-installed'
+          $setup = Start-Process -FilePath $installer.FullName -ArgumentList "/S /D=$destination" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer exited with $($setup.ExitCode)" }
+          $shortcut = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\OSphere Local Control.lnk'
+          if (-not (Test-Path $shortcut)) { throw 'Start Menu shortcut is missing' }
+          node scripts/smoke-desktop.mjs (Join-Path $destination 'OSphere Local Control.exe')
+          $uninstaller = Join-Path $destination 'Uninstall OSphere Local Control.exe'
+          $removal = Start-Process -FilePath $uninstaller -ArgumentList "/S _?=$destination" -Wait -PassThru
+          if ($removal.ExitCode -ne 0) { throw "Uninstaller exited with $($removal.ExitCode)" }
+          if (Test-Path (Join-Path $destination 'OSphere Local Control.exe')) { throw 'Uninstaller left the app behind' }
+          if (Test-Path $shortcut) { throw 'Uninstaller left the Start Menu shortcut behind' }
+      - name: Smoke test the portable app
+        shell: pwsh
+        env:
+          # The portable launcher unpacks the app before it starts.
+          OSPHERE_SMOKE_TIMEOUT_MS: '180000'
+        run: |
+          $portable = Get-ChildItem desktop/release/OSphere-Local-Control-*-Windows-x64-Portable.exe
+          if (@($portable).Count -ne 1) { throw 'Expected one portable app' }
+          node scripts/smoke-desktop.mjs $portable.FullName
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem desktop/release/OSphere-Local-Control-*.exe | ForEach-Object {
+            "$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLower())  $($_.Name)"
+          } | Set-Content -Encoding ascii desktop/release/SHA256SUMS-Windows.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: OSphere-Windows-x64
+          path: |
+            desktop/release/OSphere-Local-Control-*.exe
+            desktop/release/SHA256SUMS-Windows.txt
+          if-no-files-found: error
+          compression-level: 0
+
+  macos:
+    needs: checks
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24
+      - run: npm ci --prefix desktop --ignore-scripts
+      - name: Choose signing mode
+        id: signing
+        env:
+          MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$MAC_CSC_LINK" ]; then
+            {
+              echo "CSC_LINK<<CSC_EOF"; echo "$MAC_CSC_LINK"; echo "CSC_EOF"
+              echo "CSC_KEY_PASSWORD<<CSC_EOF"; echo "$MAC_CSC_KEY_PASSWORD"; echo "CSC_EOF"
+            } >> "$GITHUB_ENV"
+            echo "args=" >> "$GITHUB_OUTPUT"
+            echo "Signing with the Developer ID certificate from MAC_CSC_LINK."
+            if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+              {
+                echo "APPLE_ID=$APPLE_ID"
+                echo "APPLE_APP_SPECIFIC_PASSWORD=$APPLE_APP_SPECIFIC_PASSWORD"
+                echo "APPLE_TEAM_ID=$APPLE_TEAM_ID"
+              } >> "$GITHUB_ENV"
+              echo "notarized=true" >> "$GITHUB_OUTPUT"
+              echo "Notarization is on."
+            else
+              echo "notarized=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::No Apple notarization secrets; the DMGs are signed but not notarized."
+            fi
+          else
+            # Apple Silicon refuses to run unsigned code, so sign ad hoc.
+            echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"
+            echo "args=-c.mac.identity=-" >> "$GITHUB_OUTPUT"
+            echo "notarized=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No MAC_CSC_LINK secret; the DMGs are ad-hoc signed and need right-click → Open on first launch."
+          fi
+      - name: Build the Apple Silicon and Intel DMGs
+        run: npm run --prefix desktop dist:mac -- ${{ steps.signing.outputs.args }}
+      - name: Verify signatures and DMGs
+        env:
+          NOTARIZED: ${{ steps.signing.outputs.notarized }}
+        run: |
+          shopt -s nullglob
+          dmgs=(desktop/release/OSphere-Local-Control-*-macOS-*.dmg)
+          [ ${#dmgs[@]} -eq 2 ] || { echo "::error::Expected two DMGs, found ${#dmgs[@]}"; exit 1; }
+          for app in desktop/release/mac*/"OSphere Local Control.app"; do
+            echo "== $app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            lipo -archs "$app/Contents/MacOS/OSphere Local Control"
+            test -f "$app/Contents/Resources/icon.icns"
+            test -f "$app/Contents/Resources/app/node_modules/@webos-tools/cli/bin/ares-package.js"
+            if [ "$NOTARIZED" = true ]; then
+              spctl --assess --type execute --verbose=2 "$app"
+              xcrun stapler validate "$app"
+            fi
+          done
+          for dmg in "${dmgs[@]}"; do hdiutil verify "$dmg"; done
+      - name: Smoke test the apps from their DMGs
+        run: |
+          smoke() {
+            local dmg=$1 mount
+            mount=$(mktemp -d)
+            hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
+            node scripts/smoke-desktop.mjs "$mount/OSphere Local Control.app/Contents/MacOS/OSphere Local Control" || { hdiutil detach "$mount" -force; return 1; }
+            hdiutil detach "$mount"
+          }
+          smoke desktop/release/OSphere-Local-Control-*-macOS-arm64.dmg
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            smoke desktop/release/OSphere-Local-Control-*-macOS-x64.dmg
+          else
+            echo "::warning::Rosetta is not available; the Intel DMG was built and verified but not launched."
+          fi
+      - name: Write checksums
+        run: |
+          cd desktop/release
+          shasum -a 256 OSphere-Local-Control-*-macOS-*.dmg > SHA256SUMS-macOS.txt
+          cat SHA256SUMS-macOS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: OSphere-macOS
+          path: |
+            desktop/release/OSphere-Local-Control-*-macOS-*.dmg
+            desktop/release/SHA256SUMS-macOS.txt
+          if-no-files-found: error
+          compression-level: 0
+
+  draft:
+    if: github.ref_type == 'tag'
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: OSphere-*
+          path: release
+          merge-multiple: true
+      - name: Create or update the draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd release
+          sha256sum --check SHA256SUMS-Windows.txt
+          sha256sum --check SHA256SUMS-macOS.txt
+          cat SHA256SUMS-Windows.txt SHA256SUMS-macOS.txt > SHA256SUMS.txt
+          files=(./*.exe ./*.dmg SHA256SUMS.txt)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            if [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" != true ]; then
+              echo "::error::Release $GITHUB_REF_NAME is already published; not replacing its files."
+              exit 1
+            fi
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --draft --generate-notes
+          fi

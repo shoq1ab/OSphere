@@ -1,0 +1,18 @@
+# OSphere local device information and credentials
+/tvs.json
+/reports/
+/plans/
+/optimization-data/
+/launcher-layouts/
+/launcher-wallpapers/
+/launcher-app-icons/
+/jellyfin-private/
+/app-packages/
+/dist/
+/launcher-staging/
+/offline-preview/
+/node_modules/
+/desktop/node_modules/
+/desktop/release*/
+*.log
+.DS_Store

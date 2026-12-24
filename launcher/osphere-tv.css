@@ -1,0 +1,219 @@
+/* Full-bleed television layout. Keep the shelves and dock in normal flow so
+   older webOS engines can scroll to whichever control the remote focuses. */
+body.ui2.os-modern .appearance-tone-osphere-tv .appearance-swatch {
+  background-image:url('modern-osphere-tv.jpg')!important;
+}
+/* Palettes for every OSphere TV theme live in the design tokens at the top of style.css. */
+body.ui2.os-modern.layout-osphere-tv #scene {
+  padding:0 0 var(--os-safe-y)!important;
+  background:radial-gradient(ellipse at 80% 46%,var(--tv-scene-a),transparent 52%),
+    radial-gradient(ellipse at 10% 71%,var(--tv-scene-b),transparent 45%),var(--tv-bg)!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene:before,
+body.ui2.os-modern.layout-osphere-tv #scene .os-rail,
+body.ui2.os-modern.layout-osphere-tv #scene .home-extra,
+body.ui2.os-modern.layout-osphere-tv #scene .home-divider,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #os-app-history,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.hero:not(.jellyfin-feature),
+body.ui2.os-modern.layout-osphere-tv #scene .os-status-dot,
+body.ui2.os-modern.layout-osphere-tv #scene .os-footer-tip {
+  display:none!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene header {
+  top:var(--os-safe-y)!important;left:var(--tv-gutter)!important;right:var(--os-safe-x)!important;
+  height:4.6vh!important;justify-content:space-between!important;
+}
+body.ui2.os-modern.layout-osphere-tv .os-tv-brand {
+  display:flex;align-items:center;font-size:1.5vw;font-weight:700;color:#fff;
+  letter-spacing:-.04em;text-shadow:0 2px 7px #28222a;
+}
+body.ui2.os-modern.layout-osphere-tv .os-tv-orbit {
+  display:block;box-sizing:border-box;width:2.5vw;height:2.5vw;margin-right:.5vw;
+  border:solid .36vw var(--tv-orbit);border-left-color:var(--tv-orbit-alt);border-bottom-color:var(--tv-orbit-rim);
+  border-radius:50%;transform:rotate(-32deg);box-shadow:inset .2vw .03vw #191f62;
+}
+body.ui2.os-modern.layout-osphere-tv #time {
+  font-size:1.36vw;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 5px #28222a;
+}
+body.ui2.os-modern.layout-osphere-tv #appearance-open {
+  padding:.3vw .45vw!important;height:auto!important;min-height:0!important;
+  border-color:transparent!important;background:rgba(13,14,23,.24)!important;
+}
+body.ui2.os-modern.layout-osphere-tv #appearance-open .os-nav-icon{height:1.25vw;width:1.25vw}
+
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature{
+  height:44.6vh!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:var(--tv-hero-base) var(--tv-backdrop) center 35%/cover no-repeat!important;
+}
+body.ui2.os-modern.layout-osphere-tv.wallpaper-custom #scene #home-content>.jellyfin-feature{
+  background-image:var(--custom-wallpaper)!important;
+}
+body.ui2.os-modern.layout-osphere-tv.wallpaper-none #scene #home-content>.jellyfin-feature{background-image:none!important}
+body.ui2.os-modern.layout-osphere-tv.wallpaper-focus-top #scene #home-content>.jellyfin-feature{background-position:center top!important}
+body.ui2.os-modern.layout-osphere-tv.wallpaper-focus-bottom #scene #home-content>.jellyfin-feature{background-position:center bottom!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature.art-ready .jf-image{
+  background-position:center 36%!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature.poster-art.art-ready .jf-image{
+  background-size:auto 76%!important;background-position:82% center!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature:before{
+  background:linear-gradient(90deg,rgba(22,15,23,.74),rgba(28,15,18,.33) 30%,transparent 58%),
+    linear-gradient(180deg,rgba(20,18,27,.38),transparent 20%,transparent 67%,var(--tv-hero-fade))!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature .jf-scrim{
+  width:61%!important;max-width:61%!important;height:100%!important;
+  padding:8.2vh 0 8vh 7.5vw!important;justify-content:center!important;overflow:visible!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature .jf-kicker,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature .jf-meta,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature .jf-scrim p{display:none!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature .jf-scrim h2{
+  margin:0 0 3.7vh!important;font-size:4.3vw!important;font-weight:600!important;
+  line-height:1.04!important;max-height:2.09em!important;letter-spacing:-.055em!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature.cinema-title-very-long .jf-scrim h2{
+  font-size:3.2vw!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-open,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-details,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-pair{
+  padding:1.5vh 1.9vw!important;min-height:0!important;min-width:0!important;
+  border-radius:999px!important;font-size:1.36vw!important;line-height:1!important;box-shadow:none;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-open{
+  background:#fff!important;box-shadow:0 .35vh 1.2vh rgba(30,15,28,.3)!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-open:focus{
+  box-shadow:var(--os-ring),var(--os-ring-glow)!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-details{
+  background:var(--tv-control)!important;border-color:transparent!important;margin-left:.8vw!important;
+}
+body.ui2.os-modern.layout-osphere-tv #jf-details:before {
+  content:"i";box-sizing:border-box;display:inline-block;margin-right:.58vw;font-family:Georgia,serif;
+  border:1px solid currentColor;border-radius:50%;width:1.45vw;height:1.45vw;line-height:1.28vw;text-align:center;
+}
+body.ui2.os-modern.layout-osphere-tv #os-tv-hero-pager:not([hidden]){
+  position:absolute;z-index:4;right:var(--tv-gutter);bottom:7vh;display:flex;
+}
+body.ui2.os-modern.layout-osphere-tv #os-tv-hero-pager button.os-tv-slide {
+  appearance:none;width:1.3vw!important;height:2.8vh!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;cursor:pointer;
+  background:transparent!important;box-shadow:none!important;transform:none!important;
+}
+body.ui2.os-modern.layout-osphere-tv #os-tv-hero-pager button.os-tv-slide:focus{
+  outline:none!important;box-shadow:var(--os-ring)!important;
+}
+body.ui2.os-modern.layout-osphere-tv .os-tv-slide:before{
+  content:"";display:block;margin:auto;width:.73vw;height:.73vw;border-radius:999px;background:rgba(255,255,255,.43);
+}
+body.ui2.os-modern.layout-osphere-tv .os-tv-slide[aria-pressed="true"]:before{width:1.17vw;background:#fff}
+
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock{
+  box-sizing:border-box;display:flex!important;align-items:center!important;z-index:8!important;
+  width:auto!important;height:16vh!important;min-height:0!important;
+  margin:-5.2vh var(--tv-gutter) 2.5vh!important;padding:0 1.5vw 0 1.7vw!important;
+  border:1px solid var(--tv-dock-border);border-radius:4vw;
+  background:var(--tv-dock);
+  box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.14);
+}
+body.ui2.os-modern.layout-osphere-tv.dock-style-solid #scene #home-content #apps-dock{background:var(--tv-dock-solid)}
+body.ui2.os-modern.layout-osphere-tv.dock-style-transparent #scene #home-content #apps-dock{background:transparent;border-color:transparent;box-shadow:none}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;height:100%!important;
+  min-height:0!important;max-height:none!important;padding:0 .6vw 0 .55vw!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;scrollbar-width:none;
+}
+body.ui2.os-modern.layout-osphere-tv #grid::-webkit-scrollbar{display:none;width:0;height:0}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile.size-wide,
+body.ui2.os-modern.layout-osphere-tv #os-tv-apps:not([hidden]){
+  flex:0 0 calc((100% - 7.5vw)/6)!important;width:auto!important;min-width:0!important;max-width:none!important;
+  height:10.7vh!important;min-height:0!important;max-height:none!important;margin:0 1.5vw 0 0!important;padding:0!important;
+  border-radius:2vw!important;border:1px solid rgba(255,255,255,.15)!important;
+  background:linear-gradient(170deg,var(--tv-tile-top,#41414b),var(--tv-tile-bottom,#1b1c29))!important;
+  box-shadow:0 .65vh 1.9vh rgba(0,0,0,.43)!important;
+  transition:transform var(--os-motion-base) var(--os-ease);
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile:last-child{margin-right:0!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-apple,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-netflix{--tv-tile-top:#2d2d2e;--tv-tile-bottom:#050505}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-youtube{--tv-tile-top:#fff;--tv-tile-bottom:#d9d9dc}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-prime{--tv-tile-top:#0db4fb;--tv-tile-bottom:#0346bc}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-disney{--tv-tile-top:#030c32;--tv-tile-bottom:#043dab}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-jellyfin{--tv-tile-top:#303044;--tv-tile-bottom:#070615}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile .art{
+  flex:0 1 9.4vh!important;height:9.4vh!important;min-height:0!important;max-height:none!important;padding:0!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile .tile-label{
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:0!important;line-height:1!important;font-size:var(--os-type-caption)!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-youtube .tile-label{color:#19191b;text-shadow:none}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-apple .tile-label,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-netflix .tile-label,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-youtube .tile-label,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-prime .tile-label,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile-brand-disney .tile-label{display:none!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile:focus,
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .studio-preview-focus,
+body.ui2.os-modern.layout-osphere-tv #os-tv-apps:focus{
+  border-color:transparent!important;box-shadow:var(--os-ring),var(--os-ring-glow)!important;z-index:2;
+  transform:scale(var(--os-focus-scale))!important;
+}
+body.ui2.os-modern.layout-osphere-tv #os-tv-apps:not([hidden]){
+  display:flex;align-items:center;justify-content:center;flex:0 0 9vw!important;margin:0 0 0 1vw!important;
+  color:#eee;--tv-tile-top:var(--tv-apps-top);--tv-tile-bottom:var(--tv-apps-bottom);
+}
+body.ui2.os-modern.layout-osphere-tv #os-tv-apps span{
+  width:2.1vw;height:2.1vw;border:solid .24vw currentColor;border-radius:.32vw;
+  background:linear-gradient(90deg,transparent 43%,currentColor 43%,currentColor 57%,transparent 57%),
+    linear-gradient(0deg,transparent 43%,currentColor 43%,currentColor 57%,transparent 57%);
+}
+
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #osphere-rails{
+  width:auto!important;margin:0 var(--tv-gutter)!important;z-index:4;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-rail-grid .os-media-section{margin-bottom:2.6vh!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-rail-grid .os-media-section:last-child{margin-bottom:0!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-section-heading{height:3.6vh!important;margin:0 0 .7vh .35vw!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-section-heading h3{font-size:var(--os-type-title)!important;font-weight:var(--os-weight-title)}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-cards{height:13vh!important;min-height:13vh!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-media-card{
+  flex:0 0 calc((100% - 4.8vw)/5)!important;margin-right:1.2vw!important;
+  padding:0 1.7vw 1.8vh!important;border-radius:1.4vw;border-color:var(--os-edge);
+  box-shadow:0 .2vh .85vh rgba(167,199,224,.18),0 .4vh 1.6vh rgba(0,0,0,.29);
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content #os-continue-cards .os-media-card{
+  flex-basis:calc((100% - 4vw)/3)!important;margin-right:2vw!important;
+  align-items:center;padding:0 1.9vw 1.3vh!important;
+}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-media-card:last-child{margin-right:0!important}
+body.ui2.os-modern.layout-osphere-tv #scene #home-content .os-media-card:focus{border-color:transparent!important;box-shadow:var(--os-ring),var(--os-ring-glow)!important}
+body.ui2.os-modern.layout-osphere-tv #os-continue-cards .os-media-card:before{
+  background:linear-gradient(90deg,rgba(9,13,19,.89),rgba(9,13,19,.44) 40%,transparent 77%),
+    linear-gradient(0deg,rgba(9,13,19,.51),transparent 56%);
+}
+body.ui2.os-modern.layout-osphere-tv #os-continue-cards .os-media-card-title{
+  max-width:83%;font-size:1.85vw;font-weight:700;letter-spacing:-.042em;margin-bottom:0;
+}
+body.ui2.os-modern.layout-osphere-tv #os-recent-media-cards .os-media-card-title{font-size:1.23vw}
+body.ui2.os-modern.layout-osphere-tv #os-continue-cards .os-media-progress{
+  left:1.9vw;right:1.9vw;bottom:1.5vh;height:.8vh;background:rgba(255,255,255,.3);
+}
+body.ui2.os-modern.layout-osphere-tv #os-continue-cards .os-media-progress span{background:var(--os-progress)}
+body.ui2.os-modern.layout-osphere-tv #scene footer{
+  display:block!important;position:fixed!important;pointer-events:none;bottom:1vh!important;
+  left:var(--tv-gutter)!important;right:var(--tv-gutter)!important;
+  margin:0!important;min-height:0!important;padding:0!important;
+}
+
+body.ui2.os-modern.layout-osphere-tv #scene #home-content>.jellyfin-feature button#jf-pair[hidden]{display:none!important}
+
+@media(forced-colors:active){
+  body.ui2.os-modern.layout-osphere-tv #os-tv-hero-pager button.os-tv-slide:focus,
+  body.ui2.os-modern.layout-osphere-tv #scene #home-content #apps-dock #grid .tile:focus{
+    outline:2px solid Highlight!important;outline-offset:-2px;
+  }
+}

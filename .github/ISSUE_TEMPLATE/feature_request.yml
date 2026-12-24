@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an improvement to OSphere Home or Local Control.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation on your TV or computer.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: input
+    id: device
+    attributes:
+      label: TV model and webOS version
+      placeholder: LG CX with webOS 5

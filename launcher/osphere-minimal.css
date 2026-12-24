@@ -1,0 +1,248 @@
+/* OSphere Minimal uses static artwork and one horizontal shortcut row. */
+@font-face {
+ font-family:"Minimal Clock";
+ src:url("minimal-clock.woff") format("woff");
+ font-weight:200;
+ font-display:swap;
+}
+body.osphere-minimal #scene {
+ --minimal-paper:#142d49;
+ --minimal-wallpaper:url('minimal-liquid.jpg');
+ /* Colours are the theme tokens from the design tokens at the top of style.css. */
+ --minimal-ink:var(--os-ink);
+ --minimal-tile:var(--os-surface);
+ --minimal-edge:var(--os-edge);
+ --minimal-focus:var(--os-focus);
+ --minimal-selected:var(--os-selected);
+ --minimal-clock-shadow:var(--os-clock-shadow);
+ --minimal-tile-size:6.4vw;
+ --minimal-tile-gap:1.04vw;
+ box-sizing:border-box;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ flex-direction:column;
+ height:100vh;
+ min-height:0;
+ padding:0 4vw var(--os-safe-y);
+ overflow:hidden;
+ background:var(--minimal-paper) var(--minimal-wallpaper) center/cover no-repeat;
+ color:var(--minimal-ink);
+}
+body.theme-osphere-minimal-ember #scene {
+ --minimal-paper:#111e2f;
+ --minimal-wallpaper:url('minimal-ember.jpg');
+}
+body.theme-osphere-minimal-white #scene {
+ --minimal-paper:#e9e1d7;
+ --minimal-wallpaper:url('minimal-white.jpg');
+}
+body.theme-osphere-minimal-obsidian #scene {
+ --minimal-paper:#06070a;
+ --minimal-wallpaper:url('minimal-obsidian.jpg');
+}
+body.theme-osphere-minimal-spatial #scene {
+ --minimal-paper:#231b46;
+ --minimal-wallpaper:url('minimal-spatial.jpg');
+}
+body.osphere-minimal #scene::before,
+body.osphere-minimal #scene [hidden],
+body.osphere-minimal #scene .brand,
+body.osphere-minimal #scene #profiles-kids,
+body.osphere-minimal #scene #appearance-open,
+body.osphere-minimal #scene #tv-settings-open,
+body.osphere-minimal #scene #os-tv-apps,
+body.osphere-minimal #scene .os-rail-brand,
+body.osphere-minimal #scene .os-rail-spacer,
+body.osphere-minimal #scene .reference-platform,
+body.osphere-minimal #scene #home-content>.hero,
+body.osphere-minimal #scene #home-content>.jellyfin-feature,
+body.osphere-minimal #scene #osphere-rails,
+body.osphere-minimal #scene .os-footer-tip,
+body.osphere-minimal #scene #apps-dock .row-title {
+ display:none!important;
+}
+body.osphere-minimal #scene header {
+ position:absolute;
+ top:12.8vh;
+ left:0;
+ right:0;
+ display:block;
+ color:inherit;
+ text-align:center;
+ pointer-events:none;
+}
+body.osphere-minimal #scene .header-tools {display:block}
+body.osphere-minimal #scene #time {
+ color:inherit;
+ text-shadow:var(--minimal-clock-shadow);
+}
+body.osphere-minimal.no-clock #scene header {display:none}
+.minimal-time {
+ display:block;
+ font:200 7.05vw/1.03 "Minimal Clock","Helvetica Neue",Arial,sans-serif;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.012em;
+}
+.minimal-date {
+ display:block;
+ margin-top:2.35vh;
+ font:400 1.5vw/1.2 Arial,sans-serif;
+}
+body.osphere-minimal #scene #home-content {
+ display:block;
+ flex:none;
+ width:100%;
+ min-width:0;
+}
+body.osphere-minimal #scene #apps-dock {
+ display:flex;
+ align-items:center;
+ width:max-content;
+ max-width:100%;
+ margin:0 auto!important;
+ /* Room for the lifted focus ring: the row scrolls, so it clips its overflow. */
+ padding:2.6vh 1vw;
+ overflow-x:auto;
+ overflow-y:hidden;
+ scrollbar-width:none;
+}
+body.osphere-minimal #scene #apps-dock::-webkit-scrollbar {display:none}
+body.osphere-minimal #scene #grid,
+body.osphere-minimal #scene .os-rail {
+ display:flex;
+ flex:0 0 auto;
+ align-items:center;
+}
+body.osphere-minimal #scene #grid:not(:empty) {margin-right:var(--minimal-tile-gap)}
+body.osphere-minimal #scene .tile,
+body.osphere-minimal #scene .os-rail-action {
+ position:relative;
+ display:flex;
+ flex:0 0 var(--minimal-tile-size);
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ width:var(--minimal-tile-size);
+ height:var(--minimal-tile-size);
+ min-height:0;
+ margin:0;
+ padding:0 .15vw;
+ border:1px solid var(--minimal-edge);
+ border-radius:var(--os-radius-m);
+ background:var(--minimal-tile);
+ color:var(--minimal-ink);
+ cursor:pointer;
+ box-shadow:none;
+ transform:none;
+ transition:transform var(--os-motion-base) var(--os-ease);
+}
+body.osphere-minimal #scene .os-rail-action.reference-only:not([hidden]) {display:flex!important}
+body.osphere-minimal #scene .tile + .tile,
+body.osphere-minimal #scene .os-rail-action:not([hidden]) ~ .os-rail-action:not([hidden]) {
+ margin-left:var(--minimal-tile-gap);
+}
+/* The base grid defines a gap for other layouts. Minimal uses margins on
+   the buttons so the shortcut row works on older webOS flexbox engines. */
+body.osphere-minimal #scene #grid {gap:0}
+body.osphere-minimal #scene .tile::before,
+body.osphere-minimal #scene .tile::after,
+body.osphere-minimal #scene .tile .art::before,
+body.osphere-minimal #scene .tile .art::after {display:none}
+body.osphere-minimal #scene .tile .art {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:4.1vw;
+ height:2.7vw;
+ margin:0 0 .42vw;
+ padding:0;
+ border:0;
+ background:none;
+ box-shadow:none;
+ transform:none;
+ transition:none;
+}
+body.osphere-minimal #scene .app-mark-motion,
+body.osphere-minimal #scene .app-badge {
+ width:100%;
+ height:100%;
+}
+body.osphere-minimal #scene .tile .tile-icon {
+ width:100%;
+ height:100%;
+ max-width:none;
+ max-height:none;
+ object-fit:contain;
+ filter:grayscale(1) brightness(1.65);
+}
+body.osphere-minimal #scene .tile[data-brand="youtube"] .tile-icon,
+body.osphere-minimal #scene .tile[data-brand="netflix"] .tile-icon {
+ filter:grayscale(1) invert(1) brightness(1.18);
+}
+body.osphere-minimal #scene .tile .tile-icon[data-custom-app-icon],
+body.osphere-minimal.theme-osphere-minimal-white #scene .tile .tile-icon {filter:none}
+body.osphere-minimal #scene .tile .tile-label,
+body.osphere-minimal #scene .os-rail-label {
+ display:block;
+ width:100%;
+ overflow:hidden;
+ font:var(--os-weight-label) .98vw/1.15 var(--os-font);
+ text-align:center;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+body.osphere-minimal #scene .os-rail-action svg {
+ width:2.05vw;
+ height:2.05vw;
+ margin:0 0 .48vw;
+ stroke:currentColor;
+ stroke-width:1.75;
+}
+body.osphere-minimal #scene .tile:focus,
+body.osphere-minimal #scene .tile:hover,
+body.osphere-minimal #scene .tile.studio-preview-focus,
+body.osphere-minimal #scene .os-rail-action:focus,
+body.osphere-minimal #scene .os-rail-action:hover {
+ outline:none;
+ border-color:var(--minimal-focus);
+ background:var(--minimal-selected);
+ box-shadow:var(--os-ring),var(--os-ring-glow)!important;
+ transform:translateY(-.8vh) scale(var(--os-focus-scale));
+ z-index:1;
+}
+@media(forced-colors:active) {
+ body.osphere-minimal #scene .tile:focus,
+ body.osphere-minimal #scene .tile:hover,
+ body.osphere-minimal #scene .tile.studio-preview-focus,
+ body.osphere-minimal #scene .os-rail-action:focus,
+ body.osphere-minimal #scene .os-rail-action:hover {
+  border-color:Highlight;
+  outline:2px solid Highlight;
+  outline-offset:-2px;
+ }
+}
+body.osphere-minimal #scene footer {
+ position:absolute;
+ bottom:15vh;
+ left:4vw;
+ right:4vw;
+ justify-content:center;
+ margin:0;
+ opacity:1;
+}
+body.osphere-minimal #scene .status-visible {
+ padding:.65em 1em;
+ border-radius:.5em;
+ background:var(--minimal-tile);
+ color:var(--minimal-ink);
+ font:600 1vw/1.3 Arial,sans-serif;
+}
+body.osphere-minimal #scene #status:not(.status-visible) {visibility:hidden}
+.appearance-tone-minimal-ember .appearance-swatch {background:#111e2f url('minimal-ember.jpg') center/cover}
+.appearance-tone-minimal-liquid .appearance-swatch {background:#142d49 url('minimal-liquid.jpg') center/cover}
+.appearance-tone-minimal-white .appearance-swatch {background:#e9e1d7 url('minimal-white.jpg') center/cover}
+.appearance-tone-minimal-obsidian .appearance-swatch {background:#06070a url('minimal-obsidian.jpg') center/cover}
+.appearance-tone-minimal-spatial .appearance-swatch {background:#231b46 url('minimal-spatial.jpg') center/cover}
+[class*="appearance-tone-minimal-"] .appearance-swatch-highlight {display:none}

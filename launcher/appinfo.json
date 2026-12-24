@@ -1,0 +1,13 @@
+{
+  "id": "com.afs.oledlauncher",
+  "version": "0.12.0",
+  "vendor": "OSphere",
+  "type": "web",
+  "main": "index.html",
+  "title": "OSphere Home",
+  "icon": "icon.png",
+  "splashBackground": "splash.png",
+  "appCategory": ["home"],
+  "requiredPermissions": [],
+  "resolution": "1920x1080"
+}

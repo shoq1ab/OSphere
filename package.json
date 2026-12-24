@@ -1,0 +1,22 @@
+{
+  "name": "osphere",
+  "version": "1.11.0",
+  "private": true,
+  "type": "module",
+  "description": "OSphere v1.11.0 \u2014 Launcher and Local Control",
+  "scripts": {
+    "start": "node server.mjs",
+    "audit": "node audit.mjs",
+    "test": "node --test",
+    "preview:offline": "node scripts/build-preview.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "audit:code": "node scripts/audit-code.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "lgtv2": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

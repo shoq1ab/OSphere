@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible issue with OSphere Home or Local Control.
+title: "[Bug] "
+body:
+  - type: input
+    id: osphere
+    attributes:
+      label: OSphere version
+      placeholder: Local Control 1.11.0 or OSphere Home 0.12.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: TV model and webOS version or computer OS
+      placeholder: LG CX with webOS 5 or Windows 11
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, expected behavior, and actual result
+      description: Describe which screen or action is affected and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or error text
+      description: Remove PINs, pairing keys, tokens, and private network addresses before attaching logs or screenshots.

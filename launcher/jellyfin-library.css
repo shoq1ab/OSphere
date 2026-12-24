@@ -1,0 +1,81 @@
+.jf-library {
+ --jf-library-base:var(--read-background,var(--tv-bg,var(--ref-background,#0c1424)));
+ --jf-library-surface:var(--read-panel,var(--tv-dock-solid,var(--ref-panel,#162339)));
+ --jf-library-edge:var(--read-edge,var(--os-edge,#6b809d));
+ --jf-library-accent:var(--os-accent,#deebff);
+ --jf-library-focus:var(--os-focus,#ffe79c);
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ z-index: 99999;
+ box-sizing: border-box;
+ overflow-y: auto;
+ padding: 3.2vh 4vw;
+ background: var(--jf-library-base);
+ color: var(--os-ink,#fff);
+ font: 1.3vw Arial, sans-serif;
+}
+.jf-library-header,.jf-library-pages {
+ display: flex;
+ align-items: center;
+ gap: .8vw;
+}
+.jf-library-header h2 {
+ flex: 1;
+ margin: 0;
+ font-size: 2.1vw;
+}
+.jf-library button {
+ position: relative;
+ border: 1px solid var(--jf-library-edge);
+ border-radius: .8vw;
+ background: var(--jf-library-surface);
+ color: var(--os-ink,#fff);
+ padding: .65vh 1.15vw;
+ font: 700 1.25vw Arial, sans-serif;
+}
+.jf-library button[aria-pressed="true"] {
+ background: var(--jf-library-accent);
+ color: #14213a;
+}
+.jf-library button:disabled { opacity: .42; }
+.jf-library button:enabled:focus,.jf-library button:enabled:hover {
+ outline: .18vw solid var(--jf-library-focus);
+ outline-offset: -.25vw;
+}
+.jf-library-grid {
+ display: grid;
+ grid-template-columns: repeat(4,minmax(0,1fr));
+ gap: 1.05vw;
+ margin-top: 2.2vh;
+}
+.jf-library .jf-library-grid button {
+ overflow: hidden;
+ height: 22vh;
+ background: var(--jf-library-surface);
+ padding: 0;
+ text-align: left;
+}
+.jf-library-art {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center 35%;
+}
+.jf-library-name {
+ position: absolute;
+ right: 0;
+ bottom: 0;
+ left: 0;
+ padding: 1.2vh 1vw;
+ background: var(--jf-library-base);
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+.jf-library-status,.jf-library-pages {
+ margin-top: 1.35vh;
+}
+.jf-library-status:empty { display: none; }

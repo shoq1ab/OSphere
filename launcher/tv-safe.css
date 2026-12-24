@@ -1,0 +1,230 @@
+/* OSphere 1.8.17 — LG CX-compatible layout. No CSS dynamic sizing, grid-layout, or flex-gap dependency.
+   Designed specifically to protect the content from overlapping the fixed rail. */
+body.ui2.os-modern #scene,
+body.ui2.os-modern.theme-minimal #scene{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;height:100vh!important;min-height:100vh!important;
+  padding:55px 3.5% 18px 12.5%!important;overflow-x:hidden!important;overflow-y:auto!important;
+}
+/* Hide the track while preserving focus-driven scrolling on webOS. */
+body.ui2.os-modern #scene{scrollbar-width:none}
+body.ui2.os-modern #scene::-webkit-scrollbar{display:none;width:0;height:0}
+body.ui2.os-modern #scene .os-rail{
+  position:fixed!important;box-sizing:border-box!important;top:3%!important;bottom:3%!important;
+  left:2.5%!important;width:7%!important;max-width:104px!important;min-width:68px!important;
+  padding:12px 5px!important;margin:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;z-index:95!important;
+}
+body.ui2.os-modern #scene .os-rail-action{margin:4px 0!important;flex:0 0 56px!important;width:56px!important;height:56px!important;min-height:56px!important;min-width:56px!important;line-height:1!important}
+body.ui2.os-modern #scene .os-rail-brand{margin:2px 0 16px!important;font-size:10px!important}
+body.ui2.os-modern #scene header{left:12.5%!important;right:3.5%!important;top:10px!important;height:34px!important}
+body.ui2.os-modern #scene #home-content{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature,
+body.ui2.os-modern #scene #home-content>.hero:not(.jellyfin-feature){box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;height:306px!important;min-height:0!important;max-height:none!important;margin:0 0 15px!important;border-radius:24px!important;position:relative!important;overflow:hidden!important}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim{box-sizing:border-box!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:58%!important;max-width:58%!important;height:100%!important;min-height:100%!important;padding:20px 34px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;transform:none!important}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim h2{font-size:46px!important;line-height:1.12!important;max-height:2.25em!important}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim p{font-size:16px!important;line-height:1.3!important}
+
+
+body.ui2.os-modern #scene #home-content #apps-dock{box-sizing:border-box!important;position:relative!important;left:auto!important;top:auto!important;width:100%!important;margin:0 0 18px!important;padding:0!important;transform:none!important}
+body.ui2.os-modern #scene #home-content #apps-dock #grid{box-sizing:border-box!important;width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;height:132px!important;min-height:132px!important;max-height:132px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:12px 14px!important;gap:0!important;background:linear-gradient(170deg,var(--os-panel),var(--os-rail))!important}
+body.ui2.os-modern #scene #home-content #apps-dock #grid .tile,
+body.ui2.os-modern #scene #home-content #apps-dock #grid .tile.size-wide{box-sizing:border-box!important;flex:1 0 156px!important;width:156px!important;min-width:156px!important;max-width:248px!important;height:105px!important;min-height:105px!important;max-height:105px!important;margin:0 12px 0 0!important;padding:5px!important;transform:none!important}
+body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .art{height:70px!important;min-height:70px!important;max-height:70px!important}
+body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .tile-label{font-size:14px!important}
+body.ui2.os-modern #scene #home-content #osphere-rails{box-sizing:border-box!important;position:relative!important;display:flex!important;flex-direction:column!important;width:100%!important;margin:0!important;padding:0!important}
+body.ui2.os-modern #scene #home-content .os-rail-grid{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:0!important}
+body.ui2.os-modern #scene #home-content .os-rail-grid .os-media-section{box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0 0 14px!important}
+body.ui2.os-modern #scene #home-content .os-rail-grid .os-media-section:last-child{margin-bottom:0!important}
+body.ui2.os-modern #scene #home-content .os-cards{display:flex!important;width:100%!important;height:138px!important;min-height:138px!important;gap:0!important}
+body.ui2.os-modern #scene #home-content .os-media-card{margin:0 12px 0 0!important;flex:0 1 calc(25% - 9px)!important;min-width:0!important}
+body.ui2.os-modern #scene #home-content .os-media-card:last-child{margin-right:0!important}
+body.ui2.os-modern #scene #home-content .os-section-heading{height:32px!important;margin:0 0 6px!important}
+body.ui2.os-modern #scene #home-content .os-section-heading h3{font-size:21px!important;line-height:1.15!important}
+body.ui2.os-modern #scene #home-content #os-app-history{margin-top:18px!important}
+body.ui2.os-modern #scene footer{font-size:13px!important;margin:16px 0 0!important}
+@media(max-height:870px){
+ body.ui2.os-modern #scene,body.ui2.os-modern.theme-minimal #scene{padding:44px 3.5% 10px 12.5%!important}
+ body.ui2.os-modern #scene #home-content>.jellyfin-feature,body.ui2.os-modern #scene #home-content>.hero:not(.jellyfin-feature){height:194px!important;margin-bottom:9px!important}
+ body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim{width:66%!important;max-width:66%!important;padding:12px 24px!important}
+ body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim h2{font-size:30px!important}
+ body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim p{font-size:13px!important}
+
+
+ body.ui2.os-modern #scene #home-content #apps-dock{margin-bottom:12px!important}
+ body.ui2.os-modern #scene #home-content #apps-dock #grid{height:108px!important;min-height:108px!important;max-height:108px!important;padding:7px 11px!important}
+ body.ui2.os-modern #scene #home-content #apps-dock #grid .tile,body.ui2.os-modern #scene #home-content #apps-dock #grid .tile.size-wide{flex-basis:103px!important;width:103px!important;min-width:103px!important;max-width:170px!important;height:90px!important;min-height:90px!important;max-height:90px!important;margin-right:10px!important}
+ body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .art{height:58px!important;min-height:58px!important;max-height:58px!important}
+ body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .tile-label{font-size:12px!important}
+ body.ui2.os-modern #scene #home-content .os-cards{height:88px!important;min-height:88px!important}
+ body.ui2.os-modern #scene #home-content .os-rail-grid .os-media-section{margin-bottom:8px!important}
+ body.ui2.os-modern #scene #home-content .os-section-heading{height:25px!important;margin-bottom:5px!important}
+ body.ui2.os-modern #scene #home-content .os-section-heading h3{font-size:18px!important}
+ body.ui2.os-modern #scene #home-content #os-app-history{margin-top:12px!important}
+ body.ui2.os-modern #scene .os-rail-action{flex-basis:47px!important;width:47px!important;height:47px!important;min-height:47px!important;min-width:47px!important}
+}
+@media(max-width:1100px){body.ui2.os-modern #scene,body.ui2.os-modern.theme-minimal #scene{padding-left:135px!important;padding-right:24px!important}body.ui2.os-modern #scene header{left:135px!important;right:24px!important}body.ui2.os-modern #scene .os-rail{left:23px!important;width:74px!important}}
+
+/* Theme settings use the same single-row dock on both saved layout modes. */
+body.ui2.os-modern.wallpaper-custom #scene {
+  background-image:var(--custom-wallpaper)!important;
+}
+body.ui2.os-modern.wallpaper-none #scene {background-image:none!important}
+body.ui2.os-modern.wallpaper-focus-top #scene {background-position:center top!important}
+body.ui2.os-modern.wallpaper-focus-bottom #scene {background-position:center bottom!important}
+body.ui2.os-modern #scene:before {
+  background:linear-gradient(rgba(0,0,0,var(--dock-dim,.24)),rgba(0,0,0,var(--dock-dim,.24))),linear-gradient(0deg,rgba(6,9,17,.58),transparent 70%)!important;
+}
+body.ui2.os-modern.dock-style-solid #scene #home-content #apps-dock #grid {
+  background:#101827!important;
+}
+body.ui2.os-modern.dock-style-transparent #scene #home-content #apps-dock #grid {
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+body.ui2.os-modern {--dock-mark-size:92%}
+body.ui2.os-modern.dock-size-compact {--dock-mark-size:72%}
+body.ui2.os-modern.dock-size-large {--dock-mark-size:100%}
+body.ui2.os-modern.dock-size-xl {--dock-mark-size:110%}
+body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .tile-icon {
+  width:var(--dock-mark-size)!important;height:var(--dock-mark-size)!important;
+  max-width:var(--dock-mark-size)!important;max-height:var(--dock-mark-size)!important;
+}
+body.ui2.os-modern.dock-no-labels #scene #home-content #apps-dock #grid .tile .tile-label {
+  display:none!important;
+}
+body.ui2.os-modern #scene #home-content #apps-dock #grid .studio-preview-focus {
+  box-shadow:0 0 0 3px var(--os-focus),0 0 17px var(--os-glow)!important;
+}
+body.ui2.os-modern.dock-focus-outline #scene #home-content #apps-dock #grid .studio-preview-focus {
+  box-shadow:0 0 0 3px var(--os-focus)!important;
+}
+body.ui2.os-modern.dock-focus-zoom #scene #home-content #apps-dock #grid .studio-preview-focus .tile-icon {
+  transform:scale(1.12)!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ui2.os-modern.dock-focus-zoom #scene #home-content #apps-dock #grid .studio-preview-focus .tile-icon {
+    transform:none!important;
+  }
+}
+
+/* Use one panorama and one scrim across all visual themes. */
+body.ui2.os-modern #scene #home-content>.jellyfin-feature.art-ready .jf-image{
+  position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  width:100%!important;height:100%!important;z-index:0!important;
+  background-size:cover!important;background-position:center 39%!important;background-repeat:no-repeat!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature.poster-art.art-ready .jf-image{
+  background-size:auto 88%!important;background-position:83% center!important;background-color:#0d1221!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature:before{
+  top:0!important;right:0!important;bottom:0!important;left:0!important;z-index:1!important;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,8,13,.98) 0%,rgba(6,8,13,.86) 24%,rgba(6,8,13,.58) 43%,rgba(6,8,13,.08) 70%,transparent 100%),
+             linear-gradient(0deg,rgba(6,8,13,.82),transparent 54%)!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim{
+  background:none!important;z-index:3!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-open{
+  border-radius:999px!important;background:#f4f1eb!important;color:#131318!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details,
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair,
+body.ui2.os-modern #jf-details-close{
+  appearance:none;box-sizing:border-box;min-width:0!important;min-height:40px!important;
+  padding:9px 19px!important;border:1px solid rgba(238,241,255,.38)!important;border-radius:999px!important;
+  background:rgba(37,40,50,.85)!important;color:#fff!important;
+  font-size:15px!important;font-weight:700;line-height:1!important;cursor:pointer;
+  text-shadow:none!important;box-shadow:none;transform:none!important;
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details,
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair{margin:0 0 0 10px!important;box-shadow:none!important}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details:focus,
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair:focus{
+  outline:none!important;box-shadow:0 0 0 3px var(--os-focus),0 0 17px var(--os-glow)!important;
+}
+@media(forced-colors:active){
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details:focus,
+body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair:focus{outline:2px solid Highlight!important;outline-offset:-2px}
+}
+body.ui2.os-modern #scene #home-content>.jellyfin-feature #jf-open:before{
+  content:"";display:inline-block;width:0;height:0;margin-right:8px;
+  border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor;
+  vertical-align:-2px;
+}
+body.ui2.os-modern #jf-details-overlay{
+  display:flex;align-items:center;justify-content:center;position:fixed;
+  top:0;right:0;bottom:0;left:0;z-index:1000;background:rgba(4,6,12,.85);
+}
+body.ui2.os-modern #jf-details-overlay[hidden],
+body.ui2.os-modern #jf-details[hidden]{display:none!important}
+body.ui2.os-modern .jf-details-panel{
+  box-sizing:border-box;width:70%;max-width:930px;max-height:85vh;overflow:auto;
+  background:#161a26;border:1px solid var(--os-edge);border-radius:22px;
+  padding:30px 36px;box-shadow:0 12px 48px #000;color:#fff;
+}
+body.ui2.os-modern .jf-details-panel h2{margin:0 0 8px;font-size:34px;overflow-wrap:break-word}
+body.ui2.os-modern .jf-details-panel p{margin:0 0 15px;font-size:19px;line-height:1.5;overflow-wrap:break-word}
+body.ui2.os-modern .jf-details-panel p:empty{display:none}
+
+body.ui2.os-modern #scene #home-content .os-media-card{
+  flex-shrink:0!important;border-color:rgba(230,233,247,.23);border-radius:15px;
+  padding:12px 15px!important;background:#111622;
+}
+body.ui2.os-modern .os-media-card-art{
+  background-image:radial-gradient(ellipse at 86% 28%,var(--os-panel),transparent 65%),linear-gradient(140deg,#212b3e,#121521);
+  background-position:center 40%;background-repeat:no-repeat;opacity:1;
+}
+body.ui2.os-modern .os-media-card.poster-card .os-media-card-art{
+  background-size:auto 100%;background-position:85% center;
+}
+body.ui2.os-modern .os-media-card:before{
+  background:linear-gradient(0deg,rgba(5,7,12,.94),rgba(5,7,12,.38) 37%,transparent 68%);
+}
+body.ui2.os-modern .os-media-card-title{font-size:16px;font-weight:700;max-height:2.25em}
+body.ui2.os-modern .os-media-progress{
+  left:15px;right:15px;bottom:9px;height:5px;background:rgba(255,255,255,.28);
+}
+body.ui2.os-modern .os-media-progress span{background:var(--os-accent,#f4f1eb)}
+body.ui2.os-modern #scene #home-content .os-recent-app{flex:0 0 calc(25% - 9px)!important}
+body.ui2.os-modern #scene #home-content .os-empty-media{
+  justify-content:flex-start;text-align:left;background:#121622;color:#cbd1df;
+}
+@media(max-height:870px){
+  body.ui2.os-modern #scene #home-content .os-media-card{padding:9px 11px!important}
+  body.ui2.os-modern .os-media-card-title{font-size:13px}
+  body.ui2.os-modern .os-media-progress{left:11px;right:11px;bottom:6px;height:4px}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair,
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details{min-height:36px!important;padding:7px 13px!important;font-size:13px!important}
+}
+@media(min-width:3000px) and (min-height:1700px){
+  body.ui2.os-modern #scene,body.ui2.os-modern.theme-minimal #scene{padding-top:100px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature{height:570px!important;margin-bottom:24px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim{padding-left:68px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim h2{font-size:82px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-kicker,
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-meta{font-size:22px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature .jf-scrim p{font-size:28px!important}
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-open,
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-pair,
+  body.ui2.os-modern #scene #home-content>.jellyfin-feature button#jf-details{font-size:26px!important;padding:16px 34px!important}
+  body.ui2.os-modern #scene header{top:18px!important;height:55px!important}
+  body.ui2.os-modern #scene .os-rail{max-width:184px!important;padding-top:24px!important}
+  body.ui2.os-modern #scene .os-rail-action{flex-basis:96px!important;width:96px!important;height:96px!important;margin-bottom:14px!important}
+
+
+  body.ui2.os-modern #scene #home-content #apps-dock{margin-bottom:28px!important}
+  body.ui2.os-modern #scene #home-content #apps-dock #grid{height:228px!important;min-height:228px!important;max-height:228px!important;padding:16px 22px!important}
+  body.ui2.os-modern #scene #home-content #apps-dock #grid .tile,
+  body.ui2.os-modern #scene #home-content #apps-dock #grid .tile.size-wide{
+    flex-basis:280px!important;width:280px!important;min-width:280px!important;max-width:430px!important;
+    height:184px!important;min-height:184px!important;max-height:184px!important;margin-right:20px!important
+  }
+  body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .art{height:128px!important;min-height:128px!important;max-height:128px!important}
+  body.ui2.os-modern #scene #home-content #apps-dock #grid .tile .tile-label{font-size:24px!important}
+  body.ui2.os-modern #scene #home-content .os-cards{height:250px!important;min-height:250px!important}
+  body.ui2.os-modern #scene #home-content .os-section-heading{height:48px!important}
+  body.ui2.os-modern #scene #home-content .os-section-heading h3{font-size:34px!important}
+  body.ui2.os-modern .os-media-card-title{font-size:28px}
+  body.ui2.os-modern .os-media-progress{height:8px}
+  body.ui2.os-modern .os-media-card.has-progress .os-media-card-title{margin-bottom:16px}
+}
