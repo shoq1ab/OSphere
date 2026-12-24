@@ -177,7 +177,8 @@ jobs:
           }
           smoke desktop/release/OSphere-Local-Control-*-macOS-arm64.dmg
           if arch -x86_64 /usr/bin/true 2>/dev/null; then
-            smoke desktop/release/OSphere-Local-Control-*-macOS-x64.dmg
+            # Rosetta translates the whole app on first launch, which can take minutes.
+            OSPHERE_SMOKE_TIMEOUT_MS=180000 smoke desktop/release/OSphere-Local-Control-*-macOS-x64.dmg
           else
             echo "::warning::Rosetta is not available; the Intel DMG was built and verified but not launched."
           fi
