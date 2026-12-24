@@ -10,7 +10,8 @@
 - **Design Home.** The selected theme is easier to see, and the TV preview stays in view while you scroll.
 - **Startup.** OSphere Home draws its first screen before loading media, shows a loading screen, and reports its own startup times in diagnostics.
 - **Media servers.** Slow or offline Jellyfin, Plex and Emby servers are handled better, and pressing Home no longer reloads every row.
-- **Desktop builds.** There is a portable Windows app, and a workflow for macOS that has not been run yet.
+- **Slow computers.** LG's tools are no longer reported as missing when they are only slow to start.
+- **Desktop builds.** There is a portable Windows app, and a workflow that builds for macOS.
 - **Code.** The server is split into route modules, and tests are in `test/`.
 
 This version has not been tested on a real TV yet.

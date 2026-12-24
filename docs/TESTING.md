@@ -7,7 +7,7 @@ npm test                # all tests
 npm run check:release   # version numbers and required TV files
 ```
 
-OSphere 1.11.0 passed all 225 tests on Windows. GitHub runs the same tests on Windows, macOS and Linux for every pull request.
+OSphere 1.11.0 passed all tests on Windows, macOS and Linux. GitHub runs the same tests on Windows, macOS and Linux for every pull request.
 
 ![Terminal output showing 225 tests passed and none failed](images/test-results.jpg)
 

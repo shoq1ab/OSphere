@@ -1,4 +1,5 @@
 /** LG Developer Mode connections, App Hub tooling and third-party IPK installs. */
+import {TOOL_CHECK_TIMEOUT} from '../../doctor-checks.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -131,7 +132,7 @@ export default function register(route){
  route('GET','/api/app-hub',async(req,res)=>{
   const names=['ares-install','ares-setup-device','ares-package','ares-device','ares-novacom'];
   // Each probe is an independent process; checking them together keeps the panel responsive.
-  const results=await Promise.all(names.map(name=>command(name,['--version'],7000).then(()=>true,()=>false)));
+  const results=await Promise.all(names.map(name=>command(name,['--version'],TOOL_CHECK_TIMEOUT).then(()=>true,()=>false)));
   const tools=Object.fromEntries(names.map((name,index)=>[name,results[index]]));
   let devices='';
   if(tools['ares-setup-device'])try{devices=(await command('ares-setup-device',['--list'],8000)).slice(0,3000);}catch{}
@@ -139,7 +140,7 @@ export default function register(route){
  });
  route('GET','/api/capabilities',async(req,res)=>{
   const names=['ares-package','ares-install'];
-  const results=await Promise.all(names.map(bin=>command(bin,['--version'],8000).then(()=>true,()=>false)));
+  const results=await Promise.all(names.map(bin=>command(bin,['--version'],TOOL_CHECK_TIMEOUT).then(()=>true,()=>false)));
   const checks=Object.fromEntries(names.map((name,index)=>[name,results[index]]));
   return send(res,200,{tools:checks,package:await latestLauncher(),launcherAppId:'com.afs.oledlauncher',safety:'No stock Home replacement or root modifications'});
  });

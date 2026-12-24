@@ -23,8 +23,12 @@ export function atLeastVersion(actual,minimum){
  return true;
 }
 
+// A missing tool fails at once, so this only limits slow ones. The first launch on a
+// slow computer, or under Rosetta, can take far longer than usual.
+export const TOOL_CHECK_TIMEOUT=60000;
+
 /** Resolve true when `tool --version` exits 0 within the timeout. */
-export function toolAvailable(tool,root,{timeout=8000}={}){
+export function toolAvailable(tool,root,{timeout=TOOL_CHECK_TIMEOUT}={}){
  return new Promise(resolve=>{
   const {program,args,embeddedNode}=webosInvocation(tool,['--version'],root);
   const env=embeddedNode?{...process.env,ELECTRON_RUN_AS_NODE:'1'}:process.env;

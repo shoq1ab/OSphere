@@ -44,7 +44,7 @@ async function findWindow(){
 function inspectWindow(url){
  return new Promise((resolve,reject)=>{
   const socket=new WebSocket(url);
-  const timeout=setTimeout(()=>finish(Error('Timed out checking the bundled webOS tools.')),24000);
+  const timeout=setTimeout(()=>finish(Error('Timed out checking the bundled webOS tools.')),Math.max(75000,launchTimeout));
   function finish(error,value){
    clearTimeout(timeout);
    socket.close();
