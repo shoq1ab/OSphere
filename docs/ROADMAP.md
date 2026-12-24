@@ -155,7 +155,7 @@ First ship usability and reliable installation, then **safe cleanup + privacy** 
 ### v1.11.0 — Guided setup and theme system
 
 - Test the setup wizard, themes and startup diagnostics on a physical CX.
-- Run the macOS build for the first time, then add code signing for both platforms.
+- Add code signing for Windows and macOS.
 
 ### Upcoming features worth validating
 

@@ -9,7 +9,7 @@ The desktop app bundles Electron's Node runtime and the official LG webOS CLI. I
 | macOS on Apple Silicon (M1 and later) | `OSphere-Local-Control-<version>-macOS-arm64.dmg` | |
 | macOS on Intel | `OSphere-Local-Control-<version>-macOS-x64.dmg` | |
 
-The macOS files are set up in the release workflow but have not been built or tested yet.
+Each build is opened automatically before release. The Intel Mac app is checked on an Apple Silicon Mac through Rosetta, not on an Intel Mac.
 
 `SHA256SUMS.txt` on the release lists a checksum for every file.
 

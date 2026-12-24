@@ -60,9 +60,9 @@ Changes appear in the TV preview as you make them.
 ## Get started
 
 > [!NOTE]
-> Ready-made downloads for 1.11.0 aren't published yet. When they are, they'll be on the [Releases page](https://github.com/shoq1ab/OSphere/releases). Until then, run OSphere from source.
+> Windows and Mac apps are published on the [Releases page](https://github.com/shoq1ab/OSphere/releases). They include everything you need, and the [desktop guide](docs/DESKTOP.md) explains how to install them. If no download is listed yet, run OSphere from source as described here.
 
-**You need** an LG webOS TV and a computer on the same home network, [Node.js](https://nodejs.org) 20.19 or later, and [LG's webOS command-line tools](docs/CLI-SETUP.md).
+**To run from source, you need** an LG webOS TV and a computer on the same home network, [Node.js](https://nodejs.org) 20.19 or later, and [LG's webOS command-line tools](docs/CLI-SETUP.md).
 
 ```sh
 git clone https://github.com/shoq1ab/OSphere.git

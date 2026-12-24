@@ -2,7 +2,7 @@
 
 The [Desktop release workflow](../.github/workflows/desktop-release.yml) builds the Windows installer, the Windows portable app and the macOS disk images. It tests each build before saving it.
 
-The macOS build has not been run yet. Do a test build before the first release that includes it.
+GitHub sometimes has no Mac available and cancels the macOS job after 15 minutes. If that happens, choose **Re-run failed jobs**.
 
 ## Test build
 
